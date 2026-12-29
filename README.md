@@ -42,7 +42,9 @@ lake env python -I -B ../facets/verify_facets.py . ../../main-build ../../facet-
 
 The scripts compile every module with warnings treated as errors, replay it with `leanchecker`, and print the axioms of the listed theorems. Only `propext`, `Classical.choice` and `Quot.sound` occur. These checks cover the Lean statements and their dependencies. They do not check the English text. See the [main guide](main/README.md) for the optional external checkers.
 
-## Use of AI tools
+## Author contribution and use of AI tools
+
+The author selected the research problem, designed the research methodology, reviewed and revised the proof strategy, and took part in the cross-checking.
 
 OpenAI Codex was used extensively in developing and testing proof arguments, drafting and revising the manuscript, constructing examples, writing scripts, and formalizing proofs in Lean, including the facet supplement. Anthropic Claude and Google Gemini assisted in separate technical reviews of earlier drafts and their formal statements. Claude subsequently audited the facet supplement by rebuilding all the Lean modules from the deposited archives and deriving a separately written statement of the facet result. The author takes responsibility for the paper and its correspondence with the formal statements.
 
