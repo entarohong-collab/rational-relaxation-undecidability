@@ -1,0 +1,258 @@
+{
+  "citation_version": "2.4.0",
+  "commits_after_tag": [
+    "c979f0267fc892730f87814d87a8c851aadd72eb",
+    "fddb9d6aa7621da39b60fa0fca52b3446c85bca8",
+    "53313aa90c6b75c43eb3b16b64ad32fce33042cf"
+  ],
+  "distance_from_tag": 3,
+  "files": {
+    "lean/Hilbert10/Computability.lean": {
+      "git_blob": "14d9ccbd7208e8d7acbbe53c0eda30f5af5b832f",
+      "sha256": "6c8992f3fc8f23025f4058f861f60802494f34c2fa4f3a14ab4920e3958488da",
+      "upstream_path": "Hilbert10/Computability.lean"
+    },
+    "lean/Hilbert10/DPRM.lean": {
+      "git_blob": "31999db08d121572c4c3adae8eadece10879ac3d",
+      "sha256": "0df2c0beaaf910d25713551a4a0babda3bec6f30ce24b7e5279780a41a3e31d7",
+      "upstream_path": "Hilbert10/DPRM.lean"
+    },
+    "lean/Hilbert10/DiophToRE.lean": {
+      "git_blob": "8d08ab4d6a86fee128a92b8bbecd5279581e72c0",
+      "sha256": "86e42c62bbd3160999f2fb06727760e1d118ca4963112b3228665e1b8074afad",
+      "upstream_path": "Hilbert10/DiophToRE.lean"
+    },
+    "lean/Hilbert10/ExistsCode.lean": {
+      "git_blob": "fa538ca5acb683c63101eb1fbc725e1251bfa512",
+      "sha256": "c4010f02d2c990d85d4ea4cb678dbef7108fcd6fead41a88d4ffb69b962a76f5",
+      "upstream_path": "Hilbert10/ExistsCode.lean"
+    },
+    "lean/Hilbert10/ExistsCodeRepresents.lean": {
+      "git_blob": "7c88b5eab3d2925b29fa764d5b50c954b9df2af4",
+      "sha256": "b734b7677b6f60439fd826258812a24dd3fb5ad4bbd46ce363160f7be5001074",
+      "upstream_path": "Hilbert10/ExistsCodeRepresents.lean"
+    },
+    "lean/Hilbert10/Instantiate.lean": {
+      "git_blob": "a48368c5b3c838a48b6cefc03d732f95fbd0bafb",
+      "sha256": "47e563c6101b8eb93b67a7287b9e4301de0b56a91a13ca2343a9606521643e79",
+      "upstream_path": "Hilbert10/Instantiate.lean"
+    },
+    "lean/Hilbert10/Internal/AcceptsDioph.lean": {
+      "git_blob": "0fa526d9a1e7a93f093ea88e8ce3964c2946972e",
+      "sha256": "770a05c38eef617c65628144e1b52d593313a8d67959e4a739fac8a6cfd260f3",
+      "upstream_path": "Hilbert10/Internal/AcceptsDioph.lean"
+    },
+    "lean/Hilbert10/Internal/BlockPacking.lean": {
+      "git_blob": "4ae8e23b09909c016001ef0f193efb405b8223b0",
+      "sha256": "d19804cd6d2eeddca8c801e6b82475b38c8561df2449954da1fdca29965ccf32",
+      "upstream_path": "Hilbert10/Internal/BlockPacking.lean"
+    },
+    "lean/Hilbert10/Internal/CleanScratch.lean": {
+      "git_blob": "c137b41dd34a23f422c95fa2fa35ce231968cf26",
+      "sha256": "102777b77e1debf308c91df34cc78cd8d73bee268fdccbf3a64b7b475cdfd219",
+      "upstream_path": "Hilbert10/Internal/CleanScratch.lean"
+    },
+    "lean/Hilbert10/Internal/CodeMachine.lean": {
+      "git_blob": "cde6a443d8caf8f96bf9c1eac2e3dec22ae4952f",
+      "sha256": "e823d118c12c048ab9d6445967d53a13416532d98c7da75f37941f077694dbf7",
+      "upstream_path": "Hilbert10/Internal/CodeMachine.lean"
+    },
+    "lean/Hilbert10/Internal/CodePair.lean": {
+      "git_blob": "b1a5709a71d10ed55d4121d7bd7e8013271ace6e",
+      "sha256": "4f1d81c70435694ddf43a39e729260f245e8e38e685d70de4eebadf4026a7bfe",
+      "upstream_path": "Hilbert10/Internal/CodePair.lean"
+    },
+    "lean/Hilbert10/Internal/CodePrec.lean": {
+      "git_blob": "0c9b459b14321608db214c5f81b0e04fdc1cc71f",
+      "sha256": "9f9b02bff378163c7f64fa34702e2981a9518be478d882300e4f786734be372d",
+      "upstream_path": "Hilbert10/Internal/CodePrec.lean"
+    },
+    "lean/Hilbert10/Internal/CodeRfind.lean": {
+      "git_blob": "a243e16d9dd0c2f660b127a8e056b0eb76ee8737",
+      "sha256": "2647542ebbab2acd0fe4bc68ee9ad200fcec42f02bbfb3bf8a1a6a733cde52f5",
+      "upstream_path": "Hilbert10/Internal/CodeRfind.lean"
+    },
+    "lean/Hilbert10/Internal/ConfigCoding.lean": {
+      "git_blob": "f3078fba992dd514bcf27fe905ebfc0876d8df1f",
+      "sha256": "665ad014a6d2aa7d1c5c180fad832f7ae7be0324bc95488bafc4455c982d79d1",
+      "upstream_path": "Hilbert10/Internal/ConfigCoding.lean"
+    },
+    "lean/Hilbert10/Internal/ConfigCodingDioph.lean": {
+      "git_blob": "6c7959a634bb8c78f03fcc9328bbf430eb543707",
+      "sha256": "3375f749ef4d653f2adb93aee8b29f53fc57d65f3a746e0d62f8bc013fe6553c",
+      "upstream_path": "Hilbert10/Internal/ConfigCodingDioph.lean"
+    },
+    "lean/Hilbert10/Internal/ExpDioph.lean": {
+      "git_blob": "f2d89fb85e757bc88f7e0a782e392d2e568362ef",
+      "sha256": "5c0d3fb5127d9c3fdfd3a1fc2e0614af5a8297c963fbd1c047e72e98cf89873d",
+      "upstream_path": "Hilbert10/Internal/ExpDioph.lean"
+    },
+    "lean/Hilbert10/Internal/ExpDiophChoose.lean": {
+      "git_blob": "429e8190dcee02dcd8141dd9884b7e659e3dc11e",
+      "sha256": "9d435afa7fc0d2df62a28555adf9b547deadd1777c5223df2c01150216d71046",
+      "upstream_path": "Hilbert10/Internal/ExpDiophChoose.lean"
+    },
+    "lean/Hilbert10/Internal/ForMathlib/BinarySubmask.lean": {
+      "git_blob": "c1ccb891af26f98a4deafd8cf515f031c53f71b0",
+      "sha256": "460882b6a0d971a3bd4321918318042a8aba2a50997b0a7960277debd7000d7e",
+      "upstream_path": "Hilbert10/Internal/ForMathlib/BinarySubmask.lean"
+    },
+    "lean/Hilbert10/Internal/ForMathlib/ChooseDigit.lean": {
+      "git_blob": "7ed0c1f1ba1fe8ec069df60aead00c1b29670464",
+      "sha256": "24239f51347f493e9bab3ab71cc58bc9138c58c5bd6e4688d2f0c6b95532d0f1",
+      "upstream_path": "Hilbert10/Internal/ForMathlib/ChooseDigit.lean"
+    },
+    "lean/Hilbert10/Internal/ForMathlib/PairingEnumeration.lean": {
+      "git_blob": "7709a4793ae0fcf1383c2c9ee9d7a97ea8af98c2",
+      "sha256": "06c5f2717a8eeaed8d18ae3de34ebf490492329671a3d69f57df19b61e7f61ca",
+      "upstream_path": "Hilbert10/Internal/ForMathlib/PairingEnumeration.lean"
+    },
+    "lean/Hilbert10/Internal/ForMathlib/PrimrecInt.lean": {
+      "git_blob": "10914e1f58a6186b50b609abe2a0b2e99293214a",
+      "sha256": "f274649b63a11443245d33f51ef10c40ef1a21ad02b58a46b6f140eaea16d3e5",
+      "upstream_path": "Hilbert10/Internal/ForMathlib/PrimrecInt.lean"
+    },
+    "lean/Hilbert10/Internal/ForMathlib/PrimrecNat.lean": {
+      "git_blob": "ef8335530fe1851180ad32c1d1ab446f8a31277d",
+      "sha256": "b71c69a9ebb00e45e7a89a904442d54d59489fdbf4112088a657e28959698c06",
+      "upstream_path": "Hilbert10/Internal/ForMathlib/PrimrecNat.lean"
+    },
+    "lean/Hilbert10/Internal/ForMathlib/SubmaskChoose.lean": {
+      "git_blob": "d686df42f2a6d3749b905afb8e1d53ed908dc26b",
+      "sha256": "7257aee2b723506bcc4819a22a7c4d86df67b431062c123f2986f4c45a051ba2",
+      "upstream_path": "Hilbert10/Internal/ForMathlib/SubmaskChoose.lean"
+    },
+    "lean/Hilbert10/Internal/PackedRun.lean": {
+      "git_blob": "534c096778266f1a5a9e9c6b59d8eb9cd2e6aa40",
+      "sha256": "d54ead223f544e5419d00f77f811a373f7fbe79c45871d4716af4ad3abe420ae",
+      "upstream_path": "Hilbert10/Internal/PackedRun.lean"
+    },
+    "lean/Hilbert10/Internal/RegisterMachine.lean": {
+      "git_blob": "f18afa61356c213fd0013b071f242f0564521dae",
+      "sha256": "fd9cd82090ab479bf4c3805e8353b1472b0f75258aed430fe11fa7a54dc2012c",
+      "upstream_path": "Hilbert10/Internal/RegisterMachine.lean"
+    },
+    "lean/Hilbert10/Internal/RegisterMachineComp.lean": {
+      "git_blob": "4cc9c5586a4f66d5693ae074e0692a74a37aab5d",
+      "sha256": "8bfa6cfed6c3151d6565738787ece6228bf6c165be84465c481239d4eff5c25e",
+      "upstream_path": "Hilbert10/Internal/RegisterMachineComp.lean"
+    },
+    "lean/Hilbert10/Internal/RegisterMachineMacros.lean": {
+      "git_blob": "3208d4a5eef6181e145ea6310a56c69ab38ff5b5",
+      "sha256": "bdc1d60e49094cca58c19845794445f872d1da691e4fe6b07b8273d5bad864fd",
+      "upstream_path": "Hilbert10/Internal/RegisterMachineMacros.lean"
+    },
+    "lean/Hilbert10/Internal/RegisterMachinePair.lean": {
+      "git_blob": "44665bc70947499f2f5a95b5d7e4f91004152e5b",
+      "sha256": "6f75a8655527021aa42ff07e0a87fea2f3460fbbf203403ddf7f713092115b67",
+      "upstream_path": "Hilbert10/Internal/RegisterMachinePair.lean"
+    },
+    "lean/Hilbert10/Internal/RegisterMachinePairing.lean": {
+      "git_blob": "109122b58f932d3bbab0ef2eb7320d034bb3d26c",
+      "sha256": "1751e3cfea8cd2e5236973f0ac3c5b8d4de53a92e601646a6f3870902d1a5ba1",
+      "upstream_path": "Hilbert10/Internal/RegisterMachinePairing.lean"
+    },
+    "lean/Hilbert10/Internal/RegisterMachineRealises.lean": {
+      "git_blob": "047998c160c78a8b601a0c64539aaae4efbcc3ed",
+      "sha256": "5cdbbf47cb5a909f06ef694bb1fe3732f6cf66a58af94dd2a1e2281a5023cf25",
+      "upstream_path": "Hilbert10/Internal/RegisterMachineRealises.lean"
+    },
+    "lean/Hilbert10/Internal/RegisterMachineUnpair.lean": {
+      "git_blob": "c9982095634561a6ace5359b90bc3d72e9b69635",
+      "sha256": "4e5e3eba353068599ddeeae8b729cf860053bad5127734b9677c54bb53f84dfd",
+      "upstream_path": "Hilbert10/Internal/RegisterMachineUnpair.lean"
+    },
+    "lean/Hilbert10/Internal/RunWidth.lean": {
+      "git_blob": "d565b81564627540f4742db18548365aed818d92",
+      "sha256": "0061ef74f5cc7b52a471cd4f40026db7940c8bcb29d3780349307a02aefc3263",
+      "upstream_path": "Hilbert10/Internal/RunWidth.lean"
+    },
+    "lean/Hilbert10/Internal/SelectorMask.lean": {
+      "git_blob": "1c54778aa0271c725309868cdd3ccb63965a148c",
+      "sha256": "b5dab1b015201c6f6c953029a6beec620c70a4ccb7c0ae450be685ecee296ae6",
+      "upstream_path": "Hilbert10/Internal/SelectorMask.lean"
+    },
+    "lean/Hilbert10/Internal/SelectorRegs.lean": {
+      "git_blob": "af05fed6e44dfa036d9d6c120c3a11714886adbb",
+      "sha256": "4cbc200dc8a5a4e3343d656c17666e027bbb7e4718158091f5b2bb11afe542e4",
+      "upstream_path": "Hilbert10/Internal/SelectorRegs.lean"
+    },
+    "lean/Hilbert10/Internal/SelectorRegsDioph.lean": {
+      "git_blob": "185cbe0095247f8add8b742d9275001818684c33",
+      "sha256": "d3b541ba6bb9888618218ecdfd76ed15a35ae143d697ff6f453d7134e456d127",
+      "upstream_path": "Hilbert10/Internal/SelectorRegsDioph.lean"
+    },
+    "lean/Hilbert10/Internal/SelectorRegsGlobal.lean": {
+      "git_blob": "212a72a12e5328fa273cc666bbc0440849b18b26",
+      "sha256": "22ccf1ca65555e955691b7ebe04447631c13cc53ec3606b4061a7c76c5d0d787",
+      "upstream_path": "Hilbert10/Internal/SelectorRegsGlobal.lean"
+    },
+    "lean/Hilbert10/Internal/TupleCoding.lean": {
+      "git_blob": "9777f0561b7912d8a09a07e197898c0c369936d4",
+      "sha256": "dc09585ab246d5bd8bcabe6717ae2f2ba4771fe64a7e2d86a883e539a92ee41c",
+      "upstream_path": "Hilbert10/Internal/TupleCoding.lean"
+    },
+    "lean/Hilbert10/NatSolvable.lean": {
+      "git_blob": "66f5c2fe497f786a9a142db299ddce6987fcd051",
+      "sha256": "ecaab1809f2726c0e605b0519db4e9268981c76be37bc3efcc953e2cd5e6bc31",
+      "upstream_path": "Hilbert10/NatSolvable.lean"
+    },
+    "lean/Hilbert10/NormalForm.lean": {
+      "git_blob": "4a59096383d884781a9cfd288a0d24eaabe814ed",
+      "sha256": "cb5cc04f5badb62b0cc2e469e377c53bf43aa4adca4565288223e8b7bcae6c95",
+      "upstream_path": "Hilbert10/NormalForm.lean"
+    },
+    "lean/Hilbert10/PolyBridge.lean": {
+      "git_blob": "4a8ceed02966dacb53348fc0dc3a8644c2f6ab55",
+      "sha256": "f4b6fda8dc235b6ce69a5746a6fee68a486fb36803e3d2cdf3c092d6e39e498d",
+      "upstream_path": "Hilbert10/PolyBridge.lean"
+    },
+    "lean/Hilbert10/PolynomialCode.lean": {
+      "git_blob": "4b5e1b21b44ff410a0b27db8a21452218a9c85e7",
+      "sha256": "ab8144ab75bb7d8a517e33cf66a79fdc4b7c21b4245682be380ad5b9d3a3ce40",
+      "upstream_path": "Hilbert10/PolynomialCode.lean"
+    },
+    "lean/Hilbert10/PolynomialCodeComp.lean": {
+      "git_blob": "8f4f99b5ad6867ee6413e24370e53db9639bb43e",
+      "sha256": "5ae27e945ee9780f01f3fef28140088f2f362d16abfe1900d69df3e8d2aca4e5",
+      "upstream_path": "Hilbert10/PolynomialCodeComp.lean"
+    },
+    "lean/Hilbert10/PolynomialCodeDenote.lean": {
+      "git_blob": "a0244389d44f65b1f5b28be462e562e2f6700f2c",
+      "sha256": "f0d55cfd10a5025d34ba22ab31f619bda5e896250bab4b65039666028b42880e",
+      "upstream_path": "Hilbert10/PolynomialCodeDenote.lean"
+    },
+    "lean/Hilbert10/PolynomialCodeInt.lean": {
+      "git_blob": "09bbcef3555c98daed5003e6a75c5295d0364de0",
+      "sha256": "1064c1af6667758c05db489586085f9ed1913b74e5ed653214d9b32cd09e0847",
+      "upstream_path": "Hilbert10/PolynomialCodeInt.lean"
+    },
+    "lean/Hilbert10/PolynomialCodePrimcodable.lean": {
+      "git_blob": "9ad3c404b3888266b1c58832d9a1a252b91f84be",
+      "sha256": "ea33ff1942c28a16e87577878582f20d422db6228feb7f340fafbdba846d4c26",
+      "upstream_path": "Hilbert10/PolynomialCodePrimcodable.lean"
+    },
+    "lean/Hilbert10/Specialization.lean": {
+      "git_blob": "2af1380d337db6759290a7e6ca2a980e3a0bf770",
+      "sha256": "c94210203b3a05d20644287d759e448a54150b13c909ccfa23ad5458cef46226",
+      "upstream_path": "Hilbert10/Specialization.lean"
+    },
+    "third_party/Hilbert10/CITATION.cff": {
+      "git_blob": "51b77f5591829278f74e358d2c13e5f35554ea4a",
+      "sha256": "6059b232baf1adf91f327c1ebd50f7776469b7cb17a95e00b65b208dc887a44c",
+      "upstream_path": "CITATION.cff"
+    },
+    "third_party/Hilbert10/LICENSE": {
+      "git_blob": "bcab318015a8ce4c074698da9899ee6cdf11aa48",
+      "sha256": "3014aa2dca86cc9d70197f34300c94a96b1d5e130519c1c0256cf5b38309098c",
+      "upstream_path": "LICENSE"
+    }
+  },
+  "preceding_tag": "v2.4.0",
+  "repository": "https://github.com/cameronfreer/hilbert10",
+  "revision": "53313aa90c6b75c43eb3b16b64ad32fce33042cf",
+  "revision_toolchain": "leanprover/lean4:v4.35.0-rc4",
+  "tag_commit": "25b42fcd6c6c5af710c514638a6fcb4e22d00a30",
+  "tag_object": "46432af33ff46d51a4367c43d612904881086b07",
+  "tag_toolchain": "leanprover/lean4:v4.32.0"
+}

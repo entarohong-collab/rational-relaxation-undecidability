@@ -1,0 +1,140 @@
+{
+  "axiom_declarations": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "by_kind": {
+    "axiom": 3,
+    "ctors": 684,
+    "def": 5886,
+    "opaque": 14,
+    "quot": 4,
+    "recs": 578,
+    "thm": 14723,
+    "types": 576
+  },
+  "declared_names_including_generated": 22468,
+  "export_sha256": "c104e35dd4438522c6285cca2e97fd70a8673b5902c698cb1684ab8be8d48142",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "non_constructor_non_recursor_count": 21206,
+  "target_count": 26,
+  "targets": {
+    "Q21.Polyhedron.active_mem": {
+      "proof_expression": 2681349,
+      "type_expression": 2681069
+    },
+    "Q21.Polyhedron.anchor": {
+      "proof_expression": 2676385,
+      "type_expression": 2675889
+    },
+    "Q21.Polyhedron.cost_iff": {
+      "proof_expression": 2688569,
+      "type_expression": 2688391
+    },
+    "Q21.Polyhedron.extend": {
+      "proof_expression": 2680585,
+      "type_expression": 2678643
+    },
+    "Q21.Polyhedron.face_in_row": {
+      "proof_expression": 2681054,
+      "type_expression": 2680618
+    },
+    "Q21.Polyhedron.facets_to_rows": {
+      "proof_expression": 2688180,
+      "type_expression": 2687940
+    },
+    "Q21.Polyhedron.feasible": {
+      "proof_expression": 2672281,
+      "type_expression": 2672158
+    },
+    "Q21.Polyhedron.finite_facets": {
+      "proof_expression": 2690165,
+      "type_expression": 2690130
+    },
+    "Q21.Polyhedron.lattice_iff": {
+      "proof_expression": 2687577,
+      "type_expression": 2687406
+    },
+    "Q21.Polyhedron.mem_iff": {
+      "proof_expression": 2687063,
+      "type_expression": 2687010
+    },
+    "Q21.Polyhedron.minimum_essential": {
+      "proof_expression": 2668052,
+      "type_expression": 2667335
+    },
+    "Q21.Polyhedron.minimum_rows": {
+      "proof_expression": 2686687,
+      "type_expression": 2686252
+    },
+    "Q21.Polyhedron.mix": {
+      "proof_expression": 2670900,
+      "type_expression": 2669305
+    },
+    "Q21.Polyhedron.rational_iff": {
+      "proof_expression": 2687389,
+      "type_expression": 2687074
+    },
+    "Q21.Polyhedron.realized": {
+      "proof_expression": 2687927,
+      "type_expression": 2687595
+    },
+    "Q21.Polyhedron.relaxation_span": {
+      "proof_expression": 2686993,
+      "type_expression": 2686784
+    },
+    "Q21.Polyhedron.row_bijection": {
+      "proof_expression": 2681620,
+      "type_expression": 2681367
+    },
+    "Q21.Polyhedron.row_count": {
+      "proof_expression": 2686172,
+      "type_expression": 2686052
+    },
+    "Q21.Polyhedron.rows_apply": {
+      "proof_expression": 2690120,
+      "type_expression": 2690113
+    },
+    "Q21.Polyhedron.rows_to_facets": {
+      "proof_expression": 2688380,
+      "type_expression": 2688196
+    },
+    "Q21.Polyhedron.simultaneous": {
+      "proof_expression": 2672151,
+      "type_expression": 2670983
+    },
+    "Q21.Polyhedron.single_active": {
+      "proof_expression": 2677483,
+      "type_expression": 2676459
+    },
+    "Q21.Polyhedron.tight_convex": {
+      "proof_expression": 2677714,
+      "type_expression": 2677501
+    },
+    "Q21.Polyhedron.tight_extreme": {
+      "proof_expression": 2678388,
+      "type_expression": 2677736
+    },
+    "Q21.journal": {
+      "proof_expression": 2630585,
+      "type_expression": 2626435
+    },
+    "Q21.journal_facets": {
+      "proof_expression": 2690094,
+      "type_expression": 2688715
+    }
+  }
+}

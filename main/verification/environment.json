@@ -1,0 +1,41 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "dependencies_sha256": "6b5abba0473c9bcebacd03fd9867f687842b5ce72eef3916b99db33526ac1d14",
+  "executables_sha256": {
+    "con-leche": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0",
+    "con-ron": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40",
+    "lake": "023feb24d3e7244fe671dba79f1cd1affc6c7a7cacfe497bf3675febb506578c",
+    "lean": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+    "leanchecker": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137",
+    "leanexport": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3",
+    "nanoda_bin": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8"
+  },
+  "external": [
+    "nanoda_bin CONFIG",
+    "con-ron --verified EXPORT",
+    "con-leche --verified --jobs=2 EXPORT"
+  ],
+  "lake": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "lakefile_sha256": "f96e0af5ff2fe551e2f4b7a554b51bfa5b22a622e58433c4b0f72b87268dbfe3",
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lean_replay": "leanchecker --tstack=400000 MODULE",
+  "manifest_sha256": "54cebbbbc327683f97f98b0607d82f7c7114f1cd1f85f008a9cdc4ddee6762fd",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "nanoda_version": "nanoda_bin 0.4.19",
+  "platform": "x86_64-w64-windows-gnu",
+  "project_options": [
+    "-j",
+    "2",
+    "-DwarningAsError=true",
+    "--tstack=400000"
+  ],
+  "python": "3.12.10",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "upstream_additional": [
+    "-DautoImplicit=false"
+  ]
+}

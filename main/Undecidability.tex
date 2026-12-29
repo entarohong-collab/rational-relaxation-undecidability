@@ -1,0 +1,1353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+% Map the large CMEX parentheses to ordinary parentheses when copying a formula.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+\fi
+\def\DoNotLoadEpstopdf{}
+\usepackage[sc]{mathpazo}
+\usepackage[scale=.91]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,array,booktabs,enumitem,xcolor,tikz,fancyhdr,titlesec}
+\DisableLigatures[-]{encoding=T1,family=tt*}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{056D69}
+\definecolor{ember}{HTML}{A64824}
+\definecolor{muted}{HTML}{4B5F70}
+\definecolor{pale}{HTML}{E9F4F2}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Undecidability of rational relaxation complexity in fixed dimension},
+ pdfauthor={Jae-Hwa Hong},pdfsubject={Integer programming and lattice geometry},
+ pdfkeywords={Integer programming, lattice polytope, relaxation complexity, computability, formal verification}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rc}{\operatorname{rc}_{\Q}}
+\newcommand{\rcb}{\operatorname{rc}_{\square}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\cod}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sge}{\mathrel{\geqslant}}
+\newcommand{\sle}{\mathrel{\leqslant}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}J.-H. Hong}
+\fancyhead[R]{\small\sffamily\color{muted}Rational relaxation complexity in fixed dimension}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.75em}{}
+\titlespacing*{\section}{0pt}{2.15ex plus .9ex minus .2ex}{.85ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .7ex minus .2ex}{.6ex}
+\setcounter{tocdepth}{2}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlist{leftmargin=1.65em,topsep=.45ex,itemsep=.35ex,parsep=.2ex}
+\renewcommand\labelitemi{\textcolor{sea}{\raisebox{.13ex}{\scriptsize$\bullet$}}}
+\setlength{\parindent}{1.22em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{6pt plus 2pt}
+\widowpenalty=8500
+\clubpenalty=8500
+\raggedbottom
+\newcommand{\headword}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+
+\newcommand{\rcR}{\operatorname{rc}_{\R}}
+\newcommand{\zero}{\boldsymbol 0}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\linp}{\operatorname{lin}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sw}{\mathrm{S}}
+\newcommand{\sy}{\mathrm{T}}
+\newcommand{\ca}{\mathrm{C}}
+\newcommand{\Key}{\mathcal K}
+\newcommand{\Qn}{\mathcal Q}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\height}{\operatorname{ht}}
+\newcommand{\shift}{\operatorname{sh}}
+\newcommand{\MainTitle}{Undecidability of rational relaxation\\complexity in fixed dimension}
+\newcommand{\Draft}{Preprint\ \textperiodcentered\ Version 1\ \textperiodcentered\ 29 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea}\Draft}\par
+\vspace{8pt}
+\noindent{\fontsize{20.2}{23.5}\selectfont\bfseries\color{ink}\MainTitle\par}
+\vspace{9pt}
+\noindent{\large Jae-Hwa Hong}\quad{\small\href{https://orcid.org/0009-0000-2426-2695}{ORCID 0009-0000-2426-2695}}\par
+\noindent{\small Independent Researcher, Republic of Korea}\par
+\noindent{\small\href{mailto:entarohong@gmail.com}{entarohong@gmail.com}}\par
+\vspace{6pt}
+{\color{sea}\hrule height .8pt}
+\vspace{8pt}
+\begingroup\small
+\noindent\textbf{Abstract.}
+For a finite full-dimensional lattice-convex set $X\subset\Z^d$,
+rational relaxation complexity is the least number of rational affine
+inequalities whose common integer solutions are exactly $X$.
+We prove that this number is uncomputable in every sufficiently large
+fixed dimension. This gives a negative answer to Question~21 in the
+published article of Averkov, Hojny and Schymura. In each such dimension
+the number of points can be fixed. Only two points move, in opposite
+directions along one coordinate axis. The sets have lattice width one,
+and their real and rational relaxation complexities coincide. Deciding
+which of two consecutive values occurs is equivalent to deciding
+membership in a fixed computably enumerable complete set.
+Even vertices of binary cubes force two inequalities to compare
+coefficient ratios against common integer thresholds. One extra
+inequality suffices in every negative instance. The proof is formalized in Lean.
+\par\medskip
+\noindent\textbf{Keywords.} Rational polyhedra, integer programming,
+relaxation complexity, undecidability, Diophantine representation.
+\qquad\textbf{MSC 2020.} 90C10, 52B20, 03D25.
+\par\endgroup
+
+\section{The decision problem}\label{sec:main}
+Write $\N=\{0,1,\ldots\}$. A finite set $X\subset\Z^d$ is
+\emph{lattice-convex} if $\conv(X)\cap\Z^d=X$. For a full-dimensional
+such set and $\mathbb F=\Q$ or $\R$, let $\operatorname{rc}_{\mathbb F}(X)$
+be the least number of weak affine inequalities over $\mathbb F$
+in the original variables whose common integer solutions equal $X$.
+Call such a system \emph{exact}. Its polyhedron is full dimensional,
+so this minimum agrees with the minimum number of facets.
+A row $F\ge0$ rejects a point if $F<0$ there.
+
+Averkov, Hojny and Schymura ask whether $\rc(X)$ is computable
+for fixed $d\ge4$ \cite[p.~1189, Question~21]{AHS}. We use the
+numbering of the journal article. In the first preprint
+\cite[p.~13]{AHSp}, Question~21 concerns a hiding-set bound.
+
+\begin{theorem}\label{thm:main}
+There is a computably enumerable set $H\subseteq\N$, complete under
+primitive recursive many-one reductions, with the following property.
+For every sufficiently large fixed $d$ there are an integer $k$,
+a finite set $X_*\subset\Z^d$, points $u,v\in\Z^d$, and a coordinate
+unit vector $e$ such that for every $n\in\N$ the set
+\[
+            X_n=X_*\cup\{u+ne,v-ne\}
+\]
+is full dimensional and lattice-convex, with $|X_n|=|X_*|+2$.
+A single coordinate has image $\{0,1\}$ on every $X_n$. Moreover,
+\[
+  \rcR(X_n)=\rc(X_n)=
+  \begin{cases}
+  k & n\in H,\\
+  k+1 & n\notin H.
+  \end{cases}
+\]
+The number $k$ is a power of two. No algorithm returns the common
+value on all these inputs.
+\end{theorem}
+
+\noindent
+Here the program may depend on the dimension and list length. It
+need only halt on the displayed inputs. Comparing its answer with
+$k$ would decide membership in $H$. In particular, the general
+assertion fails even when the dimension and the number of points
+are fixed separately before the input is read.
+
+\headword{Context}
+Kaibel and Weltge \cite{KW} studied the number of inequalities needed
+without adding variables. Averkov and Schymura \cite{AS} proved
+computability through dimension three and equality of the two costs
+through dimension four. Computing $\rc$ is strongly NP-hard for
+each fixed $d\ge3$ \cite{HongNP}. Such hardness is compatible with
+computability, as dimension three illustrates. A companion preprint
+\cite{Hong} gives a finite-box algorithm in dimension four. Its
+twelve-point example in dimension five admits six rows on each
+finite box, chosen separately for each box, yet needs seven globally.
+Theorem~\ref{thm:main} rules out \emph{every} algorithm in sufficiently
+large fixed dimensions. It leaves dimension five and the least
+dimension of failure open.
+
+The equality of real and rational costs in the theorem is a property
+of the constructed family. For the vertices of the standard simplex
+in dimension $d\ge5$, Aprile, Averkov, Di Summa and Hojny \cite{AADH}
+show that real coefficients allow at most $d$ rows, whereas rational
+coefficients require $d+1$.
+
+\headword{How the reduction works}
+An inequality can compare the ratio of two coefficients to an integer.
+Our aim is to compare many ratios of the \emph{same two} linear forms.
+Section~\ref{sec:arith} encodes a fixed Diophantine computation by
+requiring pairs of ratios to lie in common open unit intervals. In
+Section~\ref{sec:cube} all but two of the odd vertices in a binary
+cube are prevented from being the first place where a row stops
+rejecting an integer line. The two remaining rows give the comparison.
+Section~\ref{sec:input} assembles independent cubes into one input and
+forces the two rows to be shared. The reverse implication is the main
+geometric issue. Sections~\ref{sec:guard}--\ref{sec:exact} assign all
+bounds on the other coordinates to rows already counted and prove
+exactness on the entire lattice. No assignment of points to inequalities
+is supplied to a decision procedure.
+
+\section{Two linear forms and open unit intervals}\label{sec:arith}
+Let $I_j=(j,j+1)$ for $j\in\N$. We use $m$ pairs of coordinate
+directions $a_\ell,t_\ell$, and a further lattice of dimension $w$
+with coordinate tuple denoted by $y$. A coordinate name also denotes
+its unit vector when used as an argument of a linear form. Write
+$V=\Z^m_a\oplus\Z^m_t\oplus\Z^w_y$.
+
+\begin{definition}\label{def:test}
+A list of tests consists of $h$ displacements $R_\nu\in V$, each
+of type $F$ or $G$. A solution consists of two linear forms $f,g$
+with the following properties.
+\begin{enumerate}
+\item $-f(R_\nu)>0$ for type $F$ and $g(R_\nu)>0$ for type $G$.
+\item For every $\ell$, all four evaluations of $f,g$ at $a_\ell$
+and at $-t_\ell$ are positive, and for some $j_\ell\in\N$
+\[
+        \frac{f(a_\ell)}{f(-t_\ell)},\
+        \frac{g(a_\ell)}{g(-t_\ell)}\ \in I_{j_\ell}.
+\]
+\end{enumerate}
+We shall require the first condition alone to imply the positivity
+in the second one. The signs use the convention that the eventual
+physical rows $F,G$ have linear parts $-f,g$ on $V$.
+\end{definition}
+
+\begin{proposition}\label{prop:arith}
+For any fixed computably enumerable set $H\subseteq\N$ there is a
+computable list as above for each $n$, with fixed $m\ge1,w,h$ and
+fixed types, having a real solution only if $n\in H$ and a rational
+solution whenever $n\in H$. Exactly two displacements need depend
+on $n$, by adding and subtracting $n$ times a single $y$-axis.
+Furthermore,
+\begin{enumerate}
+\item the two types include a pair of opposite displacements,
+\item each $R_\nu$ has a $y$-coordinate equal to $1$ or $-1$, and
+\item the $y$-projections of the displacements span $\R^w$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By the Davis--Putnam--Robinson--Matiyasevich theorem
+\cite{DPR,Mat,Jones}, fix a polynomial representation of $H$ over
+$\N$. Substituting $N-1$ for the input and positive variables minus
+one for its witnesses, moving negative terms to the other side and
+adding one to both sides gives a fixed finite list of equations
+$x+y=z$ and $xy=z$ in positive integer labels. Outputs that are to
+be equal have a common label. One can force a label $u$ to be one by
+$u^2=u$. All positive constants use this label and addition. The only
+varying requirement is $N=n+1$. Retain the equation for $u$ even if
+it is redundant.
+
+\headword{Representing the labels}
+Initially allow separate arguments in the two ratios to be compared.
+Use both forms on the same auxiliary axes. Write $f_0(u)=f(-u)$ and
+$g_0(u)=g(u)$ on these axes, so these are precisely the physical row
+evaluations on this block. Use an axis $D$ and an axis $C_x$ for each
+label. Require $f_0$ to be positive on every auxiliary basis vector
+at this stage, including the additional axes below. Impose
+\[
+ g_0(C_x-D)>0,\qquad
+ (n+1)g_0(D)<g_0(C_N)<(n+2)g_0(D).
+\]
+The two strict bounds on $g_0(C_N)$ imply $g_0(D)>0$. Hence
+$g_0(C_x)>g_0(D)>0$. For each label compare $f_0(C_x)/f_0(D)$ and
+$g_0(C_x)/g_0(D)$ in the same $I_x$, indexed by its integer value.
+Thus $x\ge1$, the input label has value $N=n+1$, and the ratio with
+numerator $g_0(C_x-D)$ has interval index $x-1$. This convention
+includes any label unused by the equations.
+
+\headword{Addition and multiplication}
+For each equation introduce two disjoint triples of axes $U,V',W$ for
+$f_0$, with positive evaluations. Suppress $f_0$ from the notation for
+these values. In each triple the three ratios to compare are
+\[
+\begin{array}{c@{\qquad}ccc}
+ \toprule
+  & x & y & z\\
+ \midrule
+ x+y=z & V'/U & W/U & (V'+W)/U\\
+ xy=z  & V'/U & W/V' & W/U\\
+ \bottomrule
+\end{array}
+\]
+For the first triple compare each entry with the ratio for its column
+label using $C_x,C_y,C_z$. For the second triple use
+$C_x-D,C_y-D,C_z-D$. Each comparison asks that both ratios lie in
+some common $I_j$. In the first triple the last ratio exceeds the
+sum or product of the first two lower endpoints. Thus $z+1>x+y$
+or $z+1>xy$. In the second it is less than the sum or product of the
+first two upper endpoints. Thus $z-1<x+y$ or $z-1<xy$. Integrality
+proves the equation.
+
+Conversely, set $g_0(D)=f_0(D)=1$ and $g_0(C_x)=f_0(C_x)=x+\tfrac12$. In the first
+triple choose the first two ratios to be $x+\delta,y+\delta$, in
+the second $x-\delta,y-\delta$, with $\delta=1/(4(x+y+1))$.
+Use $U=1$ and recover $V',W$ from these ratios. The error in the
+sum is $2\delta$ and the error in the product is at most
+$\delta(x+y)+\delta^2<1$. The perturbed values are positive and lie
+strictly on the required sides, also for $x=1$ or $y=1$.
+
+\headword{Independent physical axes}
+For one comparison write the original positive ratios as
+$f(A)/f(B)$ and $g(C)/g(D)$, using the negatives of the auxiliary
+arguments of $f_0$ to obtain $A,B$. Use two new pairs $a_\pm,t_\pm$ and put
+$v_\pm=-t_\pm$. Impose positivity of all their evaluations and
+\begin{align*}
+ f(a_-) &<f(A)<f(a_+),& f(v_+)&<f(B)<f(v_-),\\
+ g(a_+) &<g(C)<g(a_-),& g(v_-)&<g(D)<g(v_+).
+\end{align*}
+In each pair compare $f(a_\pm)/f(v_\pm)$ with $g(a_\pm)/g(v_\pm)$
+as in Definition~\ref{def:test}. The two interval indices satisfy
+$j_-\le j_+$ by $f$ and $j_+\le j_-$ by $g$. Hence they agree, and
+both original ratios are strictly between values in that same open
+interval. Conversely independent sufficiently small rational
+perturbations of the original positive numerators and denominators
+meet all these conditions. For example, for $a/b\in I_j$ with $b>0$
+write $r=a-jb$ and $v=(j+1)b-a$. The pairs
+\[
+  \left(a-r/2,b+\frac{r}{4(j+1)}\right),\qquad
+  \left(a+v/2,b-\frac{v}{4(j+1)}\right)
+\]
+give the required opposite perturbations within $I_j$. Each new
+comparison uses distinct axes.
+
+\headword{One extra axis}
+All remaining constraints are strict linear signs. Clear positive
+denominators. Introduce a single fresh $y$-axis $y_0$ and include
+$R=-y_0$ of type $F$ and $R=y_0$ of type $G$. For a desired sign
+$f(u)>0$ use $R=y_0-u$ of type $F$. For $g(u)>0$ use $R=u-y_0$
+of type $G$. These imply the requested signs, and on a finite list
+of positive evaluations one may take both values at $y_0$ sufficiently
+small and positive. Indeed, use half the minimum slack among the
+original tests. Each displacement has a unit entry on this axis.
+The $f_0$ basis tests and the opposite tests on $y_0$ imply the
+spanning assertion. Only the two strict signs pinning $N$ involve
+$n$. Their displacements move in opposite directions along $D$.
+For $v$ labels and $e'$ equations, put $c=v+6e'$. The construction
+uses $m=2c$ comparisons, $w=c+2$ auxiliary axes and
+$h=2+(c+1)+(v+2)+8m=17c+v+5$ signs. The eight signs per pair are
+the four positivity constraints and the four perturbation constraints.
+For fixed interval indices all tests reduce to strict rational
+linear inequalities. Hence a real solution also yields a rational one
+by density, with the same indices.
+\end{proof}
+
+\section{A first crossing on an integer line}\label{sec:cube}
+Fix $s\ge4$ and put $a=s-2$, $k=2^{s-1}$. In an $s$-bit cube write
+a vertex as $(b_1,b_2,x)$ with $a$ tail bits $x$. Parity is taken
+over all $s$ bits. Denote the two odd vertices of zero tail by
+$A=(1,0,0)$ and $B=(0,1,0)$, and the two even ones by $O$ and $A+B$,
+where $O$ is the origin. Coordinates outside this cube that specify its
+affine position will be suppressed. Consider the following requirement
+on a system of $k$ rows.
+\begin{itemize}
+\item Every even vertex at time zero is accepted. At an even vertex of
+nonzero tail, the times $\pm1,\pm2$ are accepted as well.
+\item At every odd vertex all integer times are rejected by the system.
+At least one row has nonzero time coefficient.
+\end{itemize}
+Call an odd vertex at time zero a \emph{mark}. Given two distinct
+marks, flip one differing bit in both. The resulting even vertices
+have the same midpoint as the two marks. Every row accepting all even
+vertices therefore accepts this midpoint. In our construction the even
+vertices belong to the input. Each row rejects at most one mark.
+The $k$ marks force at
+least $k$ rows, and with $k$ rows the assignment is bijective. Call the
+row rejecting a mark its \emph{owner}. For each bit, comparison with
+the even neighbor shows that the owner's coefficient is strictly
+positive at a zero bit and strictly negative at a one bit.
+
+\begin{lemma}\label{lem:first}
+Assume the two time requirements. Let $F,G$ be the owners of $A,B$
+with coefficients $p_F,p_G$ on the first bit and $s_F,s_G$ on time.
+Then $s_F,s_G$ have opposite signs. If $s_F>0$, then
+\[
+               \frac{-p_F}{s_F},\quad
+               \frac{p_G}{-s_G}
+\]
+belong to the same open unit interval $I_j$.
+\end{lemma}
+
+\begin{proof}
+Scale each row to have slack $-1$ at its mark. Denote its time
+coefficient by $s_i$. For any two distinct marks whose unordered pair
+is different from $\{A,B\}$,
+their midpoint can be obtained using at least one even vertex of
+nonzero tail. Indeed, if both flipped vertices had zero tail, flipping
+the same bit back would give equal tails at the marks. Their differing
+bit could then only be an initial one, leaving both original tails
+zero. Thus the midpoint is accepted also after the time
+shifts $\pm1$. A row evaluated at the other mark at time zero has slack
+at least $1+2|s_i|$ for each such pair, and at least $1$ for $A,B$.
+
+Let $M=\max_i|s_i|>0$ and $q=\lceil1/M\rceil$. At each integer time
+$|t|\le q$ a row of the first kind at the other mark has slack at least
+$1+(2-q)|s_i|>0$, since $(q-1)M<1$. A row attaining $M$ accepts its
+own mark at time $q\,\sgn(s_i)$. Some other row must reject there.
+The only possible pair is $A,B$. The other row has opposite slope and
+its magnitude times $q$ strictly exceeds its time-zero slack at the
+first mark. In particular that magnitude times $q$ exceeds one. It too
+accepts its own mark after the corresponding shift by $q$. Applying
+the same argument at that mark gives
+\[
+ q|s_F|>F(B),\qquad q|s_G|>G(A).
+\]
+Time-zero evaluation and affine linearity give
+\[
+\begin{array}{ll}
+ F(B)=1+F(O)+F(A+B),& -p_F=1+F(O),\\
+ G(A)=1+G(O)+G(A+B),&  p_G=1+G(A+B).
+\end{array}
+\]
+All the even-vertex slacks are nonnegative. Dividing by the respective
+magnitudes gives both strict upper bounds $q$ and both strict lower
+bounds $q-1$. The ratios are unchanged by the scalings.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.65cm,>=Stealth,font=\small]
+ \foreach \y/\lab in {1.9/{$A$},0/{$B$}} {
+   \draw[muted,->] (-4.8,\y)--(4.9,\y) node[right] {$t$};
+   \node[ink,left] at (-4.85,\y) {\lab};
+   \foreach \x in {-4,...,4} \fill[ink] (\x,\y) circle(1.55pt);
+ }
+ \foreach \y in {1.9,0} \draw[ink,fill=white] (0,\y) circle(2.8pt);
+ \draw[sea,line width=1.7pt] (2.27,2.29)--(4.5,2.29) node[right,sea] {$F$};
+ \draw[ember,line width=1.7pt] (-4.5,1.51) node[left,ember] {$G$}--(2.76,1.51);
+ \draw[sea,line width=1.7pt] (-2.27,.39)--(4.5,.39) node[right,sea] {$F$};
+ \draw[ember,line width=1.7pt] (-4.5,-.39) node[left,ember] {$G$}--(-2.76,-.39);
+ \draw[muted,dashed] (2,1.18) -- (2,2.64) node[above] {$j$};
+ \draw[muted,dashed] (3,1.18) -- (3,2.64) node[above] {$j+1$};
+ \draw[muted,dashed] (-3,.73) -- (-3,-.78) node[below] {$-j-1$};
+ \draw[muted,dashed] (-2,.73) -- (-2,-.78) node[below] {$-j$};
+\end{tikzpicture}
+\caption{The converse construction with $j=2$. The colored segments
+show the times accepted by each distinguished row, extended to the
+indicated sides. At $A$ the common interval misses the integers.
+At $B$ the common interval is empty. Open circles mark time zero
+on both lines.}\label{fig:switch}
+\end{figure}
+
+\section{The lattice input and the forced rows}\label{sec:input}
+Fix a list satisfying the sign and displacement conditions of
+Definition~\ref{def:test} and Proposition~\ref{prop:arith} at one
+parameter value. The tests may be inconsistent. The choice of a
+$y$-axis for the two moving displacements enters the general reduction
+when the parameter varies. Use one \emph{layer} for each entry below. The
+layer coordinates $\lambda_\ell,\mu_{\ell j},\zeta_\nu$ have sum one.
+One of them is eliminated by this equation, a bijection of lattices.
+A point in a specified layer has the corresponding coordinate equal
+to one and all other layer coordinates zero. All coordinates described
+below are integer coordinates. A shared coordinate has exactly one
+value at a point and one coefficient in each affine row.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Layer & Active cube in that layer & Number of layers\\
+\midrule
+Comparison $\ell$ & $(a_\ell,b_\ell,x_{\ell1},\ldots,x_{\ell a})$ & $m$\\
+Identification $h'=(\ell,j)$ & $(e_{h'},d_{h'},c_1,\ldots,c_a)$ & $ma$\\
+Sign $\nu$ of type $P$ & $(E_P,D_\nu,c_1,\ldots,c_a)$ & $h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $P\in\{F,G\}$. The $c_i$ are common to all identification and
+sign layers. There are exactly two $E_P$ coordinates. Every other bit
+displayed in the table is private to its indicated layer. The time
+coordinates $t_1,\ldots,t_m$ and the $w$ coordinates $y$ complete the
+ambient space. Some input points can have nonbinary $a_\ell$
+outside comparison layers. In full, the dimension is
+\begin{equation}\label{eq:dimension}
+  d=(m+ma+h-1)+ms+2ma+a+2+h+m+w
+   =(4m+1)(s-1)+2h+w.
+\end{equation}
+
+\headword{Input points}
+In every layer include all its even cube vertices, with every
+unmentioned coordinate zero. Include just the following additions.
+\begin{enumerate}
+\item In comparison layer $\ell$ at each even vertex of nonzero tail add
+the four times $t_\ell=\pm1,\pm2$.
+\item In identification layer $h'=(\ell,j)$ add the vertices $A,B$
+each displaced by $+1$ on $x_{\ell j}$.
+\item In sign layer $\nu$ add the vertex $B$ displaced by $R_\nu$
+on the coordinates $(a,t,y)$ of Definition~\ref{def:test}.
+\end{enumerate}
+Let $X$ be the resulting set. Each layer contributes $k$ even
+vertices. Only the $k-2$ even vertices of nonzero tail in a comparison
+layer contribute extra times. The displaced points have odd active
+vertices, so the classes are disjoint. Consequently
+\[
+ |X|=(m+ma+h)k+4m(k-2)+2ma+h.
+\]
+
+\begin{lemma}\label{lem:full}
+The set $X$ is full dimensional and lattice-convex for every list
+satisfying the displacement conditions of Proposition~\ref{prop:arith}.
+\end{lemma}
+\begin{proof}
+The origins of the layers span the selector simplex. The even
+vertices in a cube span its bit directions, since they include zero
+and every sum of two distinct unit vectors and $s\ge3$. Both types
+occur. The time segments supply every time direction. Subtracting the
+directions already spanned from the sign displacements leaves a
+spanning family in the $y$ coordinates.
+
+Any integer point in the hull has one layer coordinate equal to one,
+so it uses only points of that layer in a convex combination. Its
+active cube coordinates are binary, hence fixed throughout the
+combination. The only nonsingleton fibers in the input are full
+integer segments on single time axes. This proves lattice convexity.
+\end{proof}
+
+\begin{proposition}\label{prop:necessary}
+If $X$ has an exact real system of at most $k$ rows, the list has
+a real solution.
+\end{proposition}
+\begin{proof}
+All marks, defined at zero extra displacement, are outside $X$.
+This includes $B$ in a sign layer because each displacement has a
+nonzero $y$ entry. Exactly $k$ rows are needed within the given budget
+by the midpoint argument. We use the resulting bijection in each layer.
+
+In all identification and sign layers the pair of owners of $A,B$
+is the same unordered pair. Indeed the two rows are precisely those
+with positive coefficients on all $c_i$. In sign layers of one type,
+the owner of $B$ is fixed because its $E_P$ coefficient is positive,
+while the owner of $A$ has a negative one. The owners of $B$ in the
+two types are different. One row cannot reject both marks and accept
+both displacements of the two tests with opposite vectors, as its
+linear part would be positive on opposite vectors. Name the two
+rows $F,G$ according to the type in which they own $B$. Define $-f,g$
+as their respective linear parts restricted to $(a,t,y)$. Subtraction
+of the slack at each sign mark from the slack at its displaced
+input proves every required strict sign.
+
+At identification layer $(\ell,j)$ both rows accept their own marks
+after the shift by $+1$ on $x_{\ell j}$. Each therefore has positive
+coefficient on that axis. This applies to every tail bit of every
+comparison layer. Thus in each comparison layer the two rows must own
+$A,B$. The sign tests imply $f(a_\ell),g(a_\ell)>0$, so $F$ owns
+$A$ and $G$ owns $B$. Their time coefficients have signs $+,-$
+by the required positivity on $-t_\ell$. All odd-vertex time lines
+in this layer miss $X$. Lemma~\ref{lem:first} gives exactly the
+remaining comparisons, since the coefficient ratios are unaffected
+by the separate normalizations used in its proof.
+\end{proof}
+
+\headword{Why rational signs suffice in the formal proof}
+In this direction one only reads a finite union of integer lines.
+For comparison layers these are the time lines just used. In the
+other layers one reads the undisplaced vertices and the designated
+extra points, regarded as constant lines. For a fixed real row,
+write its restrictions as $p_i+zv_i$ with $z\in\Z$. On each
+nonconstant line reverse direction if necessary to make the slope
+positive. Retain the two values at $\lceil-p_i/v_i\rceil-1$ and
+$\lceil-p_i/v_i\rceil$, using the reoriented $v_i$. They are
+strictly negative and nonnegative, respectively. Retain the value
+of each constant line as well.
+
+There is a $\Q$-linear functional $\phi:\R\to\Q$ preserving the
+signs of these finitely many numbers. Take a rational basis of their
+finite-dimensional $\Q$-span, approximate its elements by rationals
+closely enough to preserve every strict sign, and extend the resulting
+map linearly using a basis extension. Zeros remain zero. Applying
+$\phi$ to the row coefficients and constant applies it to each value
+at an integer point. The two retained values force a positive new
+slope and the same integer cut. Thus all required readings agree, and
+the argument above produces rational witnesses. Arbitrary behavior
+away from these lines is harmless in this implication.
+
+\section{Bounding the projection within the row count}\label{sec:guard}
+
+We now construct a rational exact system from any rational solution.
+We first give a finite set of auxiliary inequalities on all coordinates
+except time. Later each will be incorporated into a different one of
+the $k$ rows. We use \emph{label} for the mark assigned to a row in a
+given layer of the construction.
+
+\begin{lemma}\label{lem:amplify}
+Suppose a finite system of rational inequalities $G_r(z)\ge0$ has a nonempty bounded
+intersection in the real $z$-space. Let $B_r(z)$ be any rational
+affine functions, with one for each inequality. For all sufficiently
+large integers $T$, the inequalities $B_r+TG_r\ge0$ imply all
+$G_r\ge0$ on the integer lattice. They preserve acceptance wherever
+both terms are nonnegative, and the original slack on $G_r=0$.
+\end{lemma}
+\begin{proof}
+The assertion about integer points would otherwise give $T\to\infty$
+and counterexamples $z_T$. A bounded subsequence gives a fixed
+integer point by finiteness, contradicting negativity of one fixed
+$G_r$ there. Along an unbounded subsequence divide the inequalities
+by $T\norm{z_T}$ and take a limiting unit direction of $z_T$.
+The linear parts of all $G_r$ are nonnegative on it. This contradicts
+boundedness and nonemptiness of the original intersection.
+\end{proof}
+
+\headword{Projection inequalities}
+Let $Z_P=\sum_{\nu\text{ of type }P}\zeta_\nu$, $Z=Z_F+Z_G$ and
+$U=Z+\sum_{h'}\mu_{h'}$. Put $p=(a_1,\ldots,a_m,y)$ and let
+$r_\nu$ be the projection of $R_\nu$ onto these coordinates.
+Choose a signed $y$-coordinate $\eta_\nu$ with
+$\eta_\nu(r_\nu)=1$. Use a positive integer $M$ large enough for
+the finite bounds specified below. First impose
+\begin{align}
+ 0\le b_\ell&\le\lambda_\ell,&
+ 0\le e_{h'},d_{h'}&\le\mu_{h'},&
+ 0\le c_i&\le U,\notag\\
+ 0\le D_\nu&\le\zeta_\nu,& 0\le E_P&\le Z_P.&&\label{eq:box}
+\end{align}
+In \eqref{eq:box}, each of $e_{h'},d_{h'}$ has both bounds.
+For each $h'=(\ell,j)$ impose
+\begin{align}
+ 0\le x_{\ell j},\qquad
+ x_{\ell j}&\le\lambda_\ell+e_{h'}+d_{h'},\notag\\
+ x_{\ell j}&\le\lambda_\ell+2\mu_{h'}-e_{h'}-d_{h'},\notag\\
+ x_{\ell j}&\le\lambda_\ell+U-c_i \qquad(1\le i\le a).
+ \label{eq:x}
+\end{align}
+For each of the $a+2$ choices
+\[
+           S=\sum_\nu D_\nu,\quad S=U-c_i,\quad
+           S=Z-E_F-E_G
+\]
+use the inequalities
+\begin{equation}\label{eq:p}
+ -MS\le a_\ell\le\lambda_\ell+MS,\qquad
+ -MS\le y_i\le MS.
+\end{equation}
+For each $\nu$, take the homogeneous linear functions $H$ given by
+$\eta_\nu$ and both signs of every component of
+$p-r_\nu\eta_\nu(p)$. For each such function use
+\begin{equation}\label{eq:tag}
+ H(p)+\sum_\ell\max\{0,-H(a_\ell)\}\lambda_\ell
+          +M\sum_{\kappa\ne\nu}D_\kappa\ge0.
+\end{equation}
+Here $H(a_\ell)$ evaluates the function at the corresponding unit
+vector. Also use
+\begin{equation}\label{eq:lasttag}
+ D_\nu-\eta_\nu(p)+M\sum_{\kappa\ne\nu}D_\kappa\ge0.
+\end{equation}
+Take $M$ greater than one, all absolute component values of the $r_\nu$
+and all $|H(r_\kappa)|$. This includes the effects of coefficients
+depending on the input.
+
+\begin{lemma}\label{lem:projection}
+The inequalities \eqref{eq:box}--\eqref{eq:lasttag} have a bounded real
+intersection in the projection omitting time. They accept the projection
+of $X$. Their integer solutions are exactly the following.
+\begin{enumerate}
+\item In a comparison layer only its own cube is present.
+\item In an identification layer $(\ell,j)$ its own cube is present.
+In addition $A,B$ can each occur with $x_{\ell j}=1$.
+\item In a sign layer $\nu$ its own cube is present. In addition $B$
+can occur with $p=r_\nu$.
+\end{enumerate}
+Here an ordinary cube position has all coordinates outside its cube
+and layer indicator equal to zero.
+\end{lemma}
+\begin{proof}
+Every layer coordinate is nonnegative by \eqref{eq:box}, even over
+the reals. Since their sum is one, \eqref{eq:box}--\eqref{eq:p} bound
+all projected coordinates. On integer points just one layer is active.
+In a comparison layer \eqref{eq:p} makes all $y$ vanish and makes each
+$a_\ell$ binary or zero as appropriate. The correction in
+\eqref{eq:tag} pays for the possible nonzero first bit in this layer.
+In every other layer \eqref{eq:x} permits an extra bit only in its own
+identification layer, with initial bits summing to one and all $c_i=0$.
+In identification layers $Z-E_F-E_G=0$ forces $p=0$.
+
+In a sign layer the only possible nonzero $p$ requires $D_\nu=1$,
+$E_P=0$ and $c=0$, by the separate choices in \eqref{eq:p}.
+Then \eqref{eq:tag} and \eqref{eq:lasttag} force
+$0\le\eta_\nu(p)\le1$ and $p=r_\nu\eta_\nu(p)$. Integrality gives the
+two possibilities stated. The remaining inequalities at $r_\nu$
+hold by the choice of $M$. Every listed point satisfies the bounds.
+\end{proof}
+
+\section{Assigning the labels}\label{sec:book}
+We first treat the case of a solvable list. We construct exactly
+$k$ rows, with a bijection between rows and odd vertices in every layer. We are
+free to choose the bijections for this direction. The two main rows
+are $F,G$. In comparisons and identifications they have labels $A,B$,
+respectively. In sign layers of type $P$ row $P$ has label $B$ and
+the other main row has label $A$.
+
+\headword{Rows with specified tasks}
+In addition to the two main rows we single out the following rows.
+\begin{enumerate}
+\item For each separate inequality in \eqref{eq:box}--\eqref{eq:lasttag}
+assign a different row, called a projection row. It has no time
+coefficients. In every layer its label must make its own assigned
+inequality tight.
+\item For each $(\ell,j)$ and each $\epsilon\in\{0,1\}$ reserve two
+rows with opposite time coefficients on $t_\ell$ only. In comparison
+layer $\ell$ both labels must have $x_{\ell j}=\epsilon$.
+\item For each $(\nu,\ell)$ reserve two more rows with opposite time
+coefficients on $t_\ell$ only.
+\end{enumerate}
+A reserved row in either pair has \emph{home} comparison layer $\ell$.
+Call the rows left over \emph{ordinary}. Write $R$ for the number of
+projection and reserved rows together. With $b=m+w$ it is bounded by
+\begin{align}
+ R\ \le\ &2m+4ma+2a+2h+4+ma(3+a)\notag\\
+ &{}+2b(a+2)+h(2b+2)+4ma+2hm. \label{eq:count}
+\end{align}
+The last two terms count the two kinds of pairs. This bound is a
+polynomial in $s$ for fixed $m,h,w$.
+
+\begin{lemma}\label{lem:book}
+For all sufficiently large $s$, the bijections can be chosen as
+follows.
+\begin{enumerate}
+\item Every requirement above holds. Each row has a common tail label
+in all identification and sign layers, and a common initial pair of
+bits within sign layers of each type. Reserved rows have initial pair
+$00$ in all identification and sign layers.
+\item In each comparison layer the ordinary labels can be given signs
+so that each even vertex has ordinary neighbors of both signs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First consider the zero slack required at a projection row's label,
+with no displacement. In each comparison layer at most one bit is
+prescribed. For \eqref{eq:tag} choose the first bit minimizing $H$
+on the two possible values. In identification and sign layers we
+can prescribe $00$ or $11$ for the initial pair in each identification
+layer and in each sign type, and prescribe at most one shared tail bit.
+The following details verify compatibility.
+\begin{itemize}
+\item For a private initial bit bound use the corresponding value of
+that bit. For a bound on $D_\nu$ use that choice throughout its type.
+In other layers of that type both $D_\nu$ and $\zeta_\nu$ vanish.
+An $E_P$ bound fixes the first bit throughout type $P$.
+\item The upper bounds in \eqref{eq:x} use $x_{\ell j}=1$ in comparison
+layer $\ell$. The first two upper bounds use $00$ and $11$, respectively,
+in identification layer $(\ell,j)$. The last uses $c_i=1$ in all
+identification and sign layers. The lower bound uses $x_{\ell j}=0$.
+\item For \eqref{eq:p}, set the corresponding $S$ equal to zero by
+choosing respectively $00$ in both sign types, $c_i=1$, or $11$ in
+both sign types. In \eqref{eq:tag} and \eqref{eq:lasttag} use $00$
+in both sign types. Each such choice concerns a separate row.
+\end{itemize}
+
+Choose distinct nonzero odd tails for all $R$ rows in identification
+and sign layers. Even after prescribing one bit there are $2^{a-2}$
+odd tails available per request. Their initial pairs can therefore
+be assigned as above. Each tail occurs twice among all odd vertices.
+Complete the assignment by using its remaining initial pair or pairs
+for the same remaining rows in every such layer, observing the
+specified choices on tail zero.
+
+In each comparison layer require the first four tail bits of every
+one of the $R$ labels to be equal. Subject to a single bit prescription
+there are at least $2^{s-5}$ odd labels with this property for $s\ge7$.
+Choose different ones successively, avoiding $A,B$. It suffices that
+\[
+           s\ge7,\qquad 2^{a-2}>R,\qquad 2^{s-5}>R+2 .
+\]
+Assign all remaining labels arbitrarily to ordinary rows. Give an
+ordinary label its sign by the parity of its first two tail bits.
+From any even vertex flip one of the first four tail bits. At most one
+of those four flips can give four equal bits. Each of the first two
+flips changes the parity used for the sign, while the last two preserve
+it. Thus ordinary neighbors of both signs exist. These choices are
+independent across the comparison layers.
+\end{proof}
+
+\section{One system of rational inequalities}\label{sec:rows}
+Take a rational solution of the tests. Fix the labels in
+Lemma~\ref{lem:book}. We first construct $k$ base rows.
+The depth of a row in a layer is the positive number obtained by
+negating its slack at its assigned mark.
+
+\headword{The affine convention}
+For a private bit $b$ with layer coordinate $\xi$, the distance
+contribution is $b$ for label bit zero and $\xi-b$ for label bit
+one. Multiply each contribution by its specified weight and subtract
+the depth times $\xi$ in that layer. For shared coordinates use their
+distance contribution just once, with $U$ for $c_i$ and $Z_P$ for
+$E_P$ in place of $\xi$. The common labels in Lemma~\ref{lem:book}
+permit this, and we shall always use a common weight on each shared
+coordinate of a given row. Sum all contributions and add one linear
+form on $(t,y)$.
+
+At an undisplaced vertex this evaluates to the weighted Hamming
+distance from the label minus the depth in that layer. At a displaced
+vertex add the actual response to the displacement, including the
+coefficients on all comparison bits that occur in it. In particular,
+a bit of label one in an inactive block contributes the negative of
+its weight times a displacement on that bit. This convention specifies
+one affine function per row on the original space after elimination
+of the one layer coordinate.
+
+\subsection{The two main rows}
+In comparison layer $\ell$ use depths
+\[
+      \alpha_\ell=f(a_\ell),\qquad \alpha'_\ell=g(a_\ell)
+\]
+and time coefficients $+\beta_\ell=f(-t_\ell)$ and
+$-\beta'_\ell=-g(-t_\ell)$ in rows $F,G$, respectively. All four
+parameters without their displayed signs are positive.
+Give both initial bits weight equal to the respective depth, and
+each tail bit weight equal to the depth plus twice the magnitude of
+the time coefficient. Give $F,G$ the linear parts $-f,g$ on $y$.
+Their coefficients on $a_\ell$ are exactly $-\alpha_\ell,\alpha'_\ell$
+because their comparison labels are $A,B$. Thus these are indeed the
+requested linear parts $-f,g$ on the whole of $V$.
+
+At $O,A+B$, if the other times and $y$ vanish, these rows together
+force $t_\ell=0$. They accept every prescribed point at every other
+even vertex because a tail weight is present. At $A$ they require
+\[
+               \alpha_\ell/\beta_\ell\le t_\ell
+                   \le\alpha'_\ell/\beta'_\ell ,
+\]
+and at $B$ the corresponding bounds are the negatives in the same
+order. Both systems exclude all integer times by the common open
+interval condition, as illustrated in Figure~\ref{fig:switch}.
+Choose an integer $Q\ge3$ such that at every binary vertex of every
+comparison layer these two rows exclude $|t_\ell|>Q$ with only $t_\ell$
+free. Such a bound exists because the two slopes have opposite signs
+and the number of vertices is finite.
+
+Throughout identification and sign layers use a single small
+rational depth $\rho>0$ for the main rows, and initially set all weights there
+to $\rho$. Choose $\rho$ strictly smaller than every main-row
+comparison tail weight and every positive sign response of its
+intended owner. The two identification displacements are then
+accepted. In sign layer $\nu$ the row owning $B$ accepts $B+R_\nu$.
+For the other main row the label is $A$. Increase the weight on the
+private bit $D_\nu$ to a rational value large enough to accept the same input.
+This only increases the slack at ordinary vertices with that bit one
+and leaves the depth at the row's own label unchanged.
+
+\subsection{Comparison layers for the remaining rows}
+Choose $L=10(s+1)$ and write $K=(Q+3)L$.
+For each row specify its coefficient on $t_\ell$, depth and common
+weight on the $s$ comparison bits in layer $\ell$ as follows.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Role in this layer & Time coefficient & Depth & Bit weight\\
+\midrule
+Projection or reserved elsewhere & $0$ & $1$ & $1$\\
+Reserved here & $\pm L$ & $(Q+1)L$ & $K$\\
+Ordinary & $\pm1$ & $Q+1$ & $Q+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use both signs in every pair, and the chosen sign for each ordinary
+row. In either active case the slack at a neighbor is twice the
+magnitude of the time coefficient, so every input in this layer is
+accepted. At the label of the row it rejects all $|t_\ell|\le Q$
+when other times and $y$ vanish.
+
+\subsection{Identification and sign layers for the remaining rows}
+All the following depths are one. All weights are at least one, so
+undisplaced even vertices are accepted. We check the extra points.
+
+\headword{Reserved pairs}
+For a row $i$, let $b_i$ be its actual linear part on $(a,t)$ as
+determined by the table and the comparison labels. The pairs indexed
+by $(\ell,j,\epsilon)$ have zero linear part on $y$. For a row in a
+pair indexed by $(\nu,\ell)$, the linear part on $y$ is
+\begin{equation}\label{eq:cancel}
+             -b_i\big((R_\nu)_{a,t}\big)\,\eta_\nu(y).
+\end{equation}
+Its total linear response to $R_\nu$ is zero since
+$\eta_\nu(r_\nu)=1$.
+
+All reserved rows have initial label $00$ in every identification
+and sign layer. Give each common tail bit and each $E_P$ weight two.
+In an identification layer $(\ell',j')$ let $\Delta$ be the
+coefficient of $x_{\ell' j'}$ in this row. Give both private bits
+weight $2+\max\{0,-\Delta\}$. This covers the loss at either displaced
+point, where just one private bit equals one. The response is $\pm K$
+at home and $\pm1$ elsewhere. In sign layer $\kappa$ let $\Delta$
+be the full linear response to $R_\kappa$, including the chosen
+part on $y$. Give $D_\kappa$ weight $2+\max\{0,-\Delta\}$.
+This pays for the displacement at $B$. In the target sign layer of
+a pair indexed by $(\nu,\ell)$ the weight is exactly two.
+
+\headword{Ordinary and projection rows}
+Their linear parts on $y$ are zero. Take all identification and sign
+weights equal to a sufficiently large common number per row.
+The tail of its label is nonzero by the two main labels occupying
+tail zero. Each displaced point has $c=0$, and the tail contribution
+alone can pay the depth and every adverse displacement. Explicitly
+take the comparison weight of this row, add two, and add the sum
+of the absolute responses to the $R_\nu$. The comparison weight
+covers the extra bit in any identification layer.
+
+\subsection{Incorporating the projection inequalities}
+For each projection row add $T$ times its assigned slack from
+\eqref{eq:box}--\eqref{eq:lasttag}. This keeps the same $k$ rows.
+Its base row has no time coefficient, so Lemma~\ref{lem:amplify}
+on the projected coordinates and Lemma~\ref{lem:projection} give
+one sufficiently large positive rational $T$ forcing the required
+implication on integer points. An integer $T$ also works. All inputs remain
+accepted. At each mark of a projection row its own added term is
+zero by Lemma~\ref{lem:book}. That term stays zero under arbitrary
+time changes. No other row has changed.
+
+\section{Checking all integer points}\label{sec:exact}
+\begin{proposition}\label{prop:suff}
+For $s$ satisfying the conditions of Lemma~\ref{lem:book}, every
+rational solution of the list gives a rational exact system for $X$
+of $k$ rows.
+\end{proposition}
+\begin{proof}
+Every row specified above accepts $X$. Let an integer point be accepted
+by all rows. Its projection has one of the three forms in
+Lemma~\ref{lem:projection}. At a displaced position we measure the
+remaining time by subtracting the prescribed time displacement.
+The reserved pairs will force this remaining time to be zero.
+
+\headword{Comparison layer $\ell$}
+Here $y=0$. For every $\ell'\ne\ell$ use one pair indexed by
+$(\ell',j,\epsilon)$. Both rows have non-time contribution at most
+$s$ from their unit weights in layer $\ell$, and respective time
+terms $\pm L t_{\ell'}$. Thus $t_{\ell'}=0$. The main rows now give
+$|t_\ell|\le Q$. At any odd vertex its owner rejects it throughout
+this range, or in the case of $A,B$ the two main rows exclude every
+integer time together. A projection row still rejects at its own
+mark independently of time. At each even vertex of nonzero tail,
+ordinary neighbors of both signs give $2\pm t_\ell\ge0$, hence
+$|t_\ell|\le2$. At the other two even vertices the main rows force
+$t_\ell=0$.
+
+\headword{Identification layer $h'=(\ell,j)$}
+Again $y=0$. For each $\ell'\ne\ell$ take any pair indexed by
+$(\ell',j',\epsilon')$. The two private weights are at most three,
+and all tail weights are two, so the contribution besides
+$\pm L t_{\ell'}$ is at most $2s+2$, including the displacement on
+$x_{\ell j}$ if present. For $t_\ell$ take the pair indexed by
+$(\ell,j,\epsilon)$ with $\epsilon$ equal to the actual value of
+$x_{\ell j}$. If this is zero, both private weights are two. If it
+is one, the active cube vertex is $A$ or $B$, so exactly one private
+bit is one and the contribution $K+2$ is offset by $-K$. Integrality and
+$L>2s+2$ force all times to vanish. Undisplaced odd vertices are
+rejected at their marks. Everything else is an input.
+
+\headword{Sign layer $\nu$}
+Write $z=\eta_\nu(p)$, so $z=0$ or $1$ and $p=z r_\nu$.
+The pair indexed by $(\nu,\ell)$ has, by \eqref{eq:cancel},
+the two time-dependent terms after substitution
+\[
+               \pm L\big(t_\ell-z(R_\nu)_{t_\ell}\big).
+\]
+All other contributions are from the active cube with weights two
+and depth one. Their absolute values are at most $2s+1$. Thus
+$t_\ell=z(R_\nu)_{t_\ell}$ for each $\ell$. If $z=1$ this is exactly
+the point $B+R_\nu$. If $z=0$ all extra coordinates vanish and every
+odd vertex is rejected by its owner. This exhausts the lattice.
+\end{proof}
+
+\section{The second value and undecidability}\label{sec:end}
+
+The next step supplies one additional inequality. It applies to each
+list satisfying the displacement conditions, even if the prescribed
+signs are incompatible.
+
+\begin{proposition}\label{prop:one}
+For $s$ as in Lemma~\ref{lem:book}, the set $X$ has a rational exact
+system with $k+1$ rows.
+\end{proposition}
+\begin{proof}
+Keep the input, the types of the sign layers and all the projection
+inequalities fixed. Start with two opposite linear parts $u_F,u_G$
+on $(a,t,y)$. Set $u_F(a_\ell)=-1$, $u_F(t_\ell)=2$ for every $\ell$,
+and $u_G=-u_F$. Choose the remaining rational coefficients of $u_F$
+so that $\delta_{i\nu}=u_i(R_\nu)$ is nonzero for both $i=F,G$ and
+every $\nu$. Each excluded hyperplane is proper since the $y$-part of
+the displacement contains a unit entry. The finite union of these
+hyperplanes misses a rational point.
+
+Both comparison ratios are $1/2$. Use the two main rows of
+Section~\ref{sec:rows} in comparison and identification layers with
+these linear parts and a common rational
+$0<\rho<\min\{5,\min_\nu|\delta_{F\nu}|\}$. Their comparison tail
+weights are five. In a sign layer $\nu$ of the original type $P$ use
+zero slack at its origin and the bit contribution for row $i$ given by
+\[
+ h\rho E_P + d_{i\nu}D_\nu +\rho\sum_j c_j,\qquad
+ d_{i\nu}=
+ \begin{cases}
+ -\rho &\delta_{i\nu}>0,\\
+ 2\rho+|\delta_{i\nu}| &\delta_{i\nu}<0 .
+ \end{cases}
+\]
+The coefficient $h\rho$ is common across sign layers, as required
+for the shared first bits. At an even vertex with $D_\nu=1$ at least
+one other bit is one. Hence both rows accept all even vertices. At
+$B$ the row with positive response rejects, while at $B+R_\nu$
+both rows accept. This selection can change with $\nu$ even within
+one type.
+
+Add the single inequality
+\begin{equation}\label{eq:spare}
+              \sum_j c_j+\sum_\nu D_\nu-E_F-E_G\ge0.
+\end{equation}
+It is zero on comparison layers and nonnegative on identification
+inputs. In a sign layer it accepts every even vertex and the displaced
+point, and rejects the undisplaced $A$. In particular the loss of a
+main row rejecting $A$ has been paid for in every sign layer at once.
+
+Take all other rows from Sections~\ref{sec:book} and~\ref{sec:rows},
+using the comparison bound $Q$ from these new main rows. None of
+their restrictions requires the main rows to have specific labels
+on tail zero in a sign layer. The argument of
+Section~\ref{sec:exact} still eliminates every point outside the
+listed possibilities, since its only use of those two labels was to
+reject the undisplaced $A,B$ at zero remaining time. The preceding
+two paragraphs give these rejections. This proves exactness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $H$ to be the zero-input halting set of program codes. It is
+computably enumerable and its complement is not. For any computably
+enumerable predicate one can fix a program halting exactly where it
+holds. Sending $n$ to the code of the composition of that program
+with the constant program returning $n$ gives a primitive recursive
+many-one reduction to $H$.
+
+Use Proposition~\ref{prop:arith} and first choose one $s$ satisfying
+Lemma~\ref{lem:book}. All input data except the two designated
+displacements are constant in $n$. Eliminate one comparison-layer
+coordinate. Any retained identification-layer indicator takes both
+values zero and one, and the sets have lattice width one. By
+Lemma~\ref{lem:full} each input has the required domain properties.
+The point list in fixed order is primitive recursive in $n$, with
+two moving points in separate layers. The midpoint argument gives
+a lower bound $k$ over both fields. Propositions~\ref{prop:necessary}
+and~\ref{prop:suff} give
+\[
+   n\in H\quad\Longrightarrow\quad \rc(X_n)\le k
+   \quad\Longrightarrow\quad \rcR(X_n)\le k
+   \quad\Longrightarrow\quad n\in H.
+\]
+Proposition~\ref{prop:one} gives the upper bound $k+1$ even when
+$n\notin H$. This proves the claimed equality for both coefficient
+fields. A partial recursive procedure correct on this family would
+halt on each of its point lists. Comparing its answer with $k$ would
+decide $H$. Neither labels nor inequalities are supplied with the
+input. The sizes of $Q,K,T$ in an affirmative instance do not enter
+the map from $n$ to the point list.
+
+To cover consecutive dimensions put $g=4m+1$ and duplicate a
+constant test, for example the negative unit displacement of type $F$,
+in $r$ additional layers. This preserves solvability and all displacement
+conditions. It adds $2r$ to \eqref{eq:dimension}. As $g$ is odd,
+$2r$ runs through all residues modulo $g$ for $0\le r<g$.
+Increasing $s$ by one adds $g$. In each progression the exponential
+bounds in Lemma~\ref{lem:book} eventually dominate \eqref{eq:count}.
+There are only $g$ progressions. In each dimension past a common
+threshold we fix $r,s$ before the input $n$.
+\end{proof}
+
+\headword{A sufficient dimension for a given system}
+For a system with $v$ positive integer labels and $e'$ equations
+as in Section~\ref{sec:arith}, let $c=v+6e'$, $m=2c$, $w=c+2$
+and $h=17c+v+5$. Denote the right side of \eqref{eq:count} by
+$\mathcal R(m,w,h,a)$. Set
+\[
+ M_*=\mathcal R(m,w,h+4m,1),\qquad g=4m+1,\qquad D_*=g+2h+w.
+\]
+Any integer $N\ge6$ with $M_*(N+1)^2\le 2^{N-6}$ gives the sufficient
+dimension bound
+\begin{equation}\label{eq:sufficient}
+                   d\ge D_*+g(N+1)+4.
+\end{equation}
+For example, $N=2\lfloor\log_2 M_*\rfloor+16$ works. Indeed, for
+$p=\lfloor\log_2 M_*\rfloor$ we have $M_*<2^{p+1}$ and
+$(2p+17)^2\le 2^{p+9}$. The latter inequality holds at zero and
+persists because the left side grows by a factor less than two.
+
+To verify \eqref{eq:sufficient}, write $d-D_*=gq+t$ with $0\le t<g$.
+We have $q\ge N+1$. If $t$ is even take $(a,r)=(q,t/2)$. If $t$
+is odd take $(a,r)=(q-1,(t+g)/2)$. Then $a\ge N$, $0\le r\le4m$,
+and \eqref{eq:dimension} holds with $s=a+2$ and $r$ extra tests.
+The quadratic in $a$ has nonnegative coefficients, nondecreasing in
+the number of sign layers. Hence
+\[
+ R\le\mathcal R(m,w,h+r,a)\le M_*(a+1)^2\le 2^{a-6}.
+\]
+The last inequality propagates from $N$ since $(a+2)^2\le 2(a+1)^2$.
+Both strict capacity inequalities in Lemma~\ref{lem:book} follow.
+The formula takes the size of a supplied system as input. We do not
+evaluate $v,e'$ numerically for the complete set in Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:height}
+For the family in Theorem~\ref{thm:main} no total computable $B(n)$
+bounds the absolute values of all integer coefficients, including
+constants, of even one exact $k$-row system for each affirmative $n$.
+This remains true if only the normal vectors are bounded, or if
+the bound is a total computable function of the input length.
+\end{corollary}
+\begin{proof}
+Positive denominators can be cleared row by row. Given $B(n)$, search
+over $R=0,1,\ldots$ for a radius at which every integral table in
+$[-B(n),B(n)]^{k(d+1)}$ disagrees with membership in $X_n$ at some
+integer point of $[-R,R]^d$. Each test is primitive recursive in
+$n,B(n),R$ by bounded quantification. On an affirmative input one
+table works at every radius. On a negative input choose one error
+point per table. Finiteness supplies a common radius. The search
+would enumerate the complement of $H$. Composing any total
+computable length function on tables with the point-list map gives
+a total computable function of $n$, so the length version follows.
+
+It remains to check that controlling just the normals is impossible.
+For a nonempty input, in every row $a\cdot z+b\ge0$ replace $b$
+by $-\min_{x\in X_n}a\cdot x$. This tightens the inequality and
+retains every input point. If the slopes are at most $B$ in absolute
+value then the new constant is at most
+$dB\max_{x\in X_n}\norm{x}_\infty$ in absolute value. Rational
+coefficients must be measured after clearing denominators, since
+positive rescaling could otherwise make every entry small.
+\end{proof}
+
+\subsection{An explicit change of one row}\label{sec:example}
+Here is a small list of tests for which the minimum can be found
+directly. Take $m=w=1$, $h=6$ and write the displacements in the
+order $(a_1,t_1,y_1)$. Use the following two triples of tests.
+\[
+\begin{array}{c|ccc}
+\toprule
+F &(0,0,-1)&(-1,-n,1)&(1,n+1,1)\\
+G &(0,0,1)&(1,0,-1)&(-1,-1,-1)\\
+\bottomrule
+\end{array}
+\]
+Write the corresponding physical linear parts as
+$(-\alpha,\beta,-\gamma)$ and $(\alpha',-\beta',\gamma')$.
+The first column gives $\gamma,\gamma'>0$. The other columns give
+\[
+   n\beta+\gamma<\alpha<(n+1)\beta-\gamma,\qquad
+   \gamma'<\alpha'<\beta'-\gamma'.
+\]
+Thus $\beta,\beta'>0$, and the ratios lie in $I_n$ and $I_0$,
+respectively. A common interval is possible precisely when $n=0$.
+At zero take $(-4,8,-2)$ and its negative. Here the two displacements
+vary along the time axis. Each individual list satisfies the sign and
+displacement requirements used in Sections~\ref{sec:input}--\ref{sec:exact}
+and Proposition~\ref{prop:one}.
+
+For $s=14$ we have $a=12$, $k=8192$. There are 362 projection
+inequalities and 60 reserved rows, so that $R=422$ and
+$2^{s-5}=512>R+2$. The construction gives $188\,438$ points in
+$\Z^{78}$. Only two entries in the table change. By the preceding
+proofs both minima equal $8192$ at $n=0$ and $8193$ at every
+$n\ge1$. This explicit family has an elementary decision procedure.
+It illustrates the change of one row without providing a dimension
+bound for undecidability.
+
+The supplementary program \cod{examples.py} emits the point tables
+and integer systems. It takes $M=5$, $Q=31$, $L=150$ and $\rho=1$.
+It uses $(-4,8,-2)$ and its negative for every $n$, with comparison
+tail weight $20$ in this normalization. The first vector evaluates to
+$2,2-8n,2+8n,-2,-2,-2$ on the six displacements in row order.
+Each value has absolute value at least two. For $n>0$ the program
+uses the extra inequality~\eqref{eq:spare}.
+
+\headword{Checking the exported systems}
+For $n=0,1$ the independent script \cod{check_tables.py} reads
+the emitted tables and restores the omitted layer coordinate.
+For each row with zero time coefficient, divide its restored
+coefficients by $T=1\,907\,525$ and round to the nearest integers.
+The nonzero results, counted with multiplicity, give the prescribed
+$362$ projection inequalities. The extra row rounds to zero.
+To justify the multiplier, at an integer point violating
+a projection inequality let $q\ge1$ be the maximum violation.
+Each of the 19 layer coordinates is at least $-2q$ by the two bounds
+on its private bit. As their sum is one, every subset sum is at most
+$39q$. Thus the bits in \eqref{eq:box} have magnitude at most $40q$.
+Using \eqref{eq:x} and \eqref{eq:p} with $S=\sum_\nu D_\nu$ bounds
+every coordinate other than time by $1321q$ in absolute value.
+Writing each recovered projection row as $B_i+TG_i$, the script
+checks $1321\norm{B_i}_1<T$ in the full layer coordinates.
+Consequently a row at maximum violation rejects the point.
+
+For each remaining cube the checker minimizes a linear form over
+even vertices by tracking parity, and in the comparison layer it
+also tracks whether the tail is nonzero. At each even comparison
+vertex of nonzero tail, two neighboring rows force $-2\le t_1\le2$.
+Undisplaced odd vertices have explicit rejecting rows or incompatible
+integer time bounds. At each displaced position the intersection of
+the time bounds is a single integer.
+These finite checks test the exported coefficients independently of
+the label assignment. The lower bound for arbitrary competing systems
+uses Proposition~\ref{prop:necessary}.
+
+\section{Formal verification and scope}\label{sec:lean}
+The direct statement \cod{Q21.journal} is expressed using finite
+integer tables, real affine spans and convex hulls, rational matrices,
+and partial recursive functions. It asks for the minimum over all row
+counts that give equality at every integer point. The explicit domain
+checks preclude a failure caused by repeated points, a lower-dimensional
+input or a missing integer point in the convex hull. After redundant inequalities are dropped, the resulting row count
+agrees with the facet count. Each facet of a rational polyhedron has
+a rational defining inequality.
+
+The statement \cod{Q21.theorem_one} chooses a single complete set
+before the dimension. It gives the fixed background, the two
+opposite movements, the cardinality formula and a coordinate
+taking both binary values. The predicate \cod{Q21.MatrixMinima}
+expresses the two minima using unrestricted matrices.
+The statement \cod{Q21.fixed_family} rules out partial algorithms
+even on this family for each choice of coefficient field. The
+computably enumerable predicate in \cod{Q21.endpoint} asks about
+$n$ on this family. Computable enumerability of the real threshold predicate on
+arbitrary tables is a separate question.
+
+The height and slope results cover every total computable length
+function on these tables. The choice of a particular bit encoding is
+external. In the example, \cod{QDemo.ordered} permits any fixed
+enumerations of the coordinates and points. The byte contents of the
+CSV files and the implementation of the Python verifier are outside
+the Lean statements.
+
+\medskip
+\noindent\textbf{Correspondence with the formal statements}\par
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.51\linewidth}@{}}
+\toprule
+Mathematical step & Selected Lean declarations\\
+\midrule
+Diophantine representation &
+\cod{Hilbert10.REPred.dioph_nat}, \cod{SwitchLogic.scheme_of_dioph}\\
+Sign tests and two moving points &
+\cod{QPacket.compile_moves}, \cod{QGrid.enumerate_family}\\
+Parity and the first crossing &
+\cod{QCube.owners}, \cod{QCube.crossing}, \cod{QChart.decode_sampled}\\
+Real systems on the required lines &
+\cod{Q21.transfer}, \cod{QGrid.real_decode}\\
+One rational system on the lattice &
+\cod{QGrid.construct}, \cod{QGrid.plus_one}\\
+Full dimension and lattice convexity &
+\cod{Q21.full_span}, \cod{Q21.lattice}\\
+Dimension and arithmetic scheme &
+\cod{Q21.sharp_of_scheme_log}, \cod{Q21.circuit_family}\\
+Degree of unsolvability &
+\cod{SwitchLogic.complete_set_primrec}, \cod{Q21.universal_sharp}\\
+Integral systems and coefficient bounds &
+\cod{Q21.atMost_iff_integral}, \cod{Q21.no_cutoffs}\\
+The numerical example &
+\cod{QCube.allocate_twelve}, \cod{QGrid.Indexing.entry_card}, \cod{QDemo.exact_example}\\
+Main conclusions &
+\cod{Q21.journal}, \cod{Q21.theorem_one}, \cod{Q21.fixed_family}, \cod{Q21.endpoint}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\headword{Reproducibility}
+The source archive contains the manuscript, 148 Lean modules, the
+verification scripts and a guide to the proofs. The modules include
+the source of the Diophantine representation theorem~\cite{Freer}.
+The development uses Lean 4.35.0 and a fixed revision of Mathlib.
+The verification record covers compilation and Lean kernel replay
+of all modules. It gives axiom reports for 121 selected declarations
+and records independent checks of their dependencies with
+\cod{nanoda_bin}, \cod{con-ron} and \cod{con-leche}.
+A separate archive supplies the example tables for $n=0$ and $n=1$.
+
+The Lean proofs and the mathematical presentation can differ in
+their intermediate choices. For instance,
+the formal crossing argument uses the signs already obtained from the
+input tests and the first integer at which a row accepts its own
+mark. It combines this integer with the preceding integer on the
+opposite side. This avoids rescaling the rows.
+
+\headword{Preparation and responsibility}
+OpenAI Codex was used extensively in developing and testing arguments,
+writing and revising the manuscript, constructing the examples,
+implementing verification scripts and formalizing the proofs in Lean.
+Anthropic Claude and Google Gemini assisted in separate reviews of
+the manuscript and the formal statements. The author is responsible
+for the paper and its correspondence with the Lean proofs.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{AADH}
+M.~Aprile, G.~Averkov, M.~Di Summa and C.~Hojny.
+The role of rationality in integer-programming relaxations.
+\emph{Mathematical Programming} \textbf{205} (2024), 745--771.
+\href{https://doi.org/10.1007/s10107-023-01994-w}{doi:10.1007/s10107-023-01994-w}.
+\bibitem{AHS}
+G.~Averkov, C.~Hojny and M.~Schymura.
+Computational aspects of relaxation complexity: possibilities and
+limitations. \emph{Mathematical Programming} \textbf{197} (2023),
+1173--1200.
+\href{https://doi.org/10.1007/s10107-021-01754-8}{doi:10.1007/s10107-021-01754-8}.
+\bibitem{AHSp}
+G.~Averkov, C.~Hojny and M.~Schymura.
+Computational aspects of relaxation complexity: possibilities and
+limitations. Preprint (2021).
+\href{https://arxiv.org/abs/2105.12509v1}{arXiv:2105.12509v1}.
+\bibitem{AS}
+G.~Averkov and M.~Schymura.
+Complexity of linear relaxations in integer programming.
+\emph{Mathematical Programming} \textbf{194} (2022), 191--227.
+\href{https://doi.org/10.1007/s10107-021-01623-4}{doi:10.1007/s10107-021-01623-4}.
+\bibitem{DPR}
+M.~Davis, H.~Putnam and J.~Robinson.
+The decision problem for exponential Diophantine equations.
+\emph{Annals of Mathematics} \textbf{74} (1961), 425--436.
+\href{https://doi.org/10.2307/1970289}{doi:10.2307/1970289}.
+\bibitem{Freer}
+C.~Freer.
+\emph{Hilbert's tenth problem in Lean}.
+\href{https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf}{Revision \texttt{53313aa90c6b}},
+three commits after tag \texttt{v2.4.0}.
+\bibitem{HongNP}
+J.-H.~Hong. Computing the relaxation complexity is strongly NP-hard
+in every fixed dimension $d\ge3$. Zenodo preprint, version 2 (2026).
+\href{https://doi.org/10.5281/zenodo.25688845}{doi:10.5281/zenodo.25688845}.
+\bibitem{Hong}
+J.-H.~Hong. Rational relaxation complexity in dimension four and the
+limits of finite boxes. Zenodo preprint, version 1 (2026).
+\href{https://doi.org/10.5281/zenodo.25721539}{doi:10.5281/zenodo.25721539}.
+\bibitem{Jones}
+J.~P.~Jones. Universal Diophantine equation.
+\emph{Journal of Symbolic Logic} \textbf{47} (1982), 549--571.
+\href{https://doi.org/10.2307/2273588}{doi:10.2307/2273588}.
+\bibitem{KW}
+V.~Kaibel and S.~Weltge.
+Lower bounds on the sizes of integer programs without additional
+variables. \emph{Mathematical Programming} \textbf{154} (2015), 407--425.
+\href{https://doi.org/10.1007/s10107-014-0855-0}{doi:10.1007/s10107-014-0855-0}.
+\bibitem{Mat}
+Yu.~V.~Matiyasevich.
+Enumerable sets are Diophantine.
+\emph{Soviet Mathematics Doklady} \textbf{11} (1970), 354--358.
+\end{thebibliography}
+\end{document}

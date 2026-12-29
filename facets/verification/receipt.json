@@ -1,0 +1,313 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checks": {
+    "axioms-audit": {
+      "log_sha256": "238161de7bce9416aab7b5ba0bd21304a3892b0ca559239002c025b55a247e6c",
+      "rc": 0,
+      "seconds": 14.39
+    },
+    "compile-FacetChord": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 14.469
+    },
+    "compile-FacetCost": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 15.125
+    },
+    "compile-FacetCount": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 14.594
+    },
+    "compile-FacetJournal": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 20.64
+    },
+    "compile-FacetMinimum": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 15.719
+    },
+    "compile-FacetRegion": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 14.484
+    },
+    "con-leche": {
+      "log_sha256": "3399bbed6f55cd84e5e113a568f314c5bc3c48ee135a5d6303e1908bb4005f67",
+      "rc": 0,
+      "seconds": 10.953,
+      "summary": "con-leche: accepted 21206 declarations (--verified)"
+    },
+    "con-ron": {
+      "log_sha256": "e4f52ca1ecbea503dcaec54f0ae16ed74aee7ff58f463a2a90e34babfb4db7c3",
+      "rc": 0,
+      "seconds": 2.578,
+      "summary": "con-ron: accepted 21206 declarations (--verified)"
+    },
+    "export": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 18.031,
+      "sha256": "c104e35dd4438522c6285cca2e97fd70a8673b5902c698cb1684ab8be8d48142",
+      "size": 150428709
+    },
+    "nanoda": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 9.672,
+      "summary": ""
+    },
+    "replay-FacetChord": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 53.531
+    },
+    "replay-FacetCost": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 44.454
+    },
+    "replay-FacetCount": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 47.953
+    },
+    "replay-FacetJournal": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 44.36
+    },
+    "replay-FacetMinimum": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 43.078
+    },
+    "replay-FacetRegion": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rc": 0,
+      "seconds": 49.328
+    },
+    "version": {
+      "log_sha256": "cf9749f49a3b102ce1920c0af00c7bfac45ed75e63b4e66b487611ee5d9a7b3a",
+      "rc": 0,
+      "seconds": 0.094,
+      "summary": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    }
+  },
+  "external": true,
+  "finished": true,
+  "inputs": {
+    "driver": {
+      "main/audit.py": "2ea6404c0c616dc9ff082b9925537d0b467882b93a091f94ed5f290a62055081",
+      "verify_facets.py": "5127810f28a95e23dfa680a1b49a5d70f4921b3557ea93086e53b2aaf86a159d"
+    },
+    "lean": {
+      "FacetChord": "1de5d3838f51b383775d7c71d44c66f560f8c2eb54cd815a5bfd6b9fa3dccbbe",
+      "FacetCost": "8453a2105561290bee1214b710b031a3234fdaea1171a76c7f2a7ceff729c4eb",
+      "FacetCount": "0147f3b15cb8be3aff130e3b5ada114c7f66f4d5e421e5596b15d75e73187dea",
+      "FacetJournal": "a3cf77da84aed9c654c6a6bb1d07de32928ecbb0c991dcc636373d05912fb64d",
+      "FacetMinimum": "dc8d345a7f5d9e80b2dc140ccced5bd630b52ef3ba56e5a42d7eb308332ce0e5",
+      "FacetRegion": "3e0e1486ace7f8263f3c89a70705a9daa9f9d4a2c56d9552837c5caa1e1199aa"
+    },
+    "previous_receipt_sha256": "ea38da118280027b67fe26040ccd2bfd00df9b11a083d48f92a6ad1fb8c0b0c8",
+    "release_receipt_sha256": "ea38da118280027b67fe26040ccd2bfd00df9b11a083d48f92a6ad1fb8c0b0c8",
+    "targets": {
+      "entry.txt": "191e2e8046541a007aada40e1df578aaf8b29b9fe8b2a8ebcaac0f28b5bedc4c",
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "roots.txt": "e6805203f4795b50c20e38640c5e5a3f7c1b4405de4390e11daee75f7a3502df"
+    }
+  },
+  "modules": [
+    "FacetRegion",
+    "FacetChord",
+    "FacetCount",
+    "FacetMinimum",
+    "FacetCost",
+    "FacetJournal"
+  ],
+  "objects": {
+    "FacetChord": "bf6a5f60dad549123588096ace535829ea827c39b657dd769837e93a3e2e32a9",
+    "FacetCost": "a03b1737ef496dff08b1e59c36ada639979df8f58c31f530d3c700aa11425822",
+    "FacetCount": "18598429a00540587bb039f7bc426cd08657d2439ad6db0e3dd09966c0ea2858",
+    "FacetJournal": "7fd62c1e52c33273b698ddb413f302f5efc654d9fc4051bf0b4cdef3555b6245",
+    "FacetMinimum": "c2253a2e3917eab91a9c0a110c44fb89c4043a68d316fe1db3490b862af27900",
+    "FacetRegion": "085cb12970aa2e7698c1fa67a89c376186a18ca15d8d3931fb397afc87570f26"
+  },
+  "roots": [
+    "Q21.journal",
+    "Q21.journal_facets",
+    "Q21.Polyhedron.mix",
+    "Q21.Polyhedron.feasible",
+    "Q21.Polyhedron.simultaneous",
+    "Q21.Polyhedron.anchor",
+    "Q21.Polyhedron.extend",
+    "Q21.Polyhedron.face_in_row",
+    "Q21.Polyhedron.tight_convex",
+    "Q21.Polyhedron.tight_extreme",
+    "Q21.Polyhedron.single_active",
+    "Q21.Polyhedron.active_mem",
+    "Q21.Polyhedron.row_bijection",
+    "Q21.Polyhedron.row_count",
+    "Q21.Polyhedron.rows_apply",
+    "Q21.Polyhedron.mem_iff",
+    "Q21.Polyhedron.lattice_iff",
+    "Q21.Polyhedron.minimum_essential",
+    "Q21.Polyhedron.minimum_rows",
+    "Q21.Polyhedron.rational_iff",
+    "Q21.Polyhedron.relaxation_span",
+    "Q21.Polyhedron.realized",
+    "Q21.Polyhedron.finite_facets",
+    "Q21.Polyhedron.facets_to_rows",
+    "Q21.Polyhedron.rows_to_facets",
+    "Q21.Polyhedron.cost_iff"
+  ],
+  "sources": {
+    "FacetChord.lean": "1de5d3838f51b383775d7c71d44c66f560f8c2eb54cd815a5bfd6b9fa3dccbbe",
+    "FacetCost.lean": "8453a2105561290bee1214b710b031a3234fdaea1171a76c7f2a7ceff729c4eb",
+    "FacetCount.lean": "0147f3b15cb8be3aff130e3b5ada114c7f66f4d5e421e5596b15d75e73187dea",
+    "FacetJournal.lean": "a3cf77da84aed9c654c6a6bb1d07de32928ecbb0c991dcc636373d05912fb64d",
+    "FacetMinimum.lean": "dc8d345a7f5d9e80b2dc140ccced5bd630b52ef3ba56e5a42d7eb308332ce0e5",
+    "FacetRegion.lean": "3e0e1486ace7f8263f3c89a70705a9daa9f9d4a2c56d9552837c5caa1e1199aa"
+  },
+  "theorem_axioms": {
+    "Q21.Polyhedron.active_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.anchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.cost_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.face_in_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.facets_to_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.feasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.finite_facets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.lattice_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.mem_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.minimum_essential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.minimum_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.rational_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.realized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.relaxation_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.row_bijection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.row_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.rows_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.rows_to_facets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.simultaneous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.single_active": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.tight_convex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.Polyhedron.tight_extreme": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.journal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Q21.journal_facets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

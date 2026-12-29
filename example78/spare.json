@@ -1,0 +1,96 @@
+{
+  "instances": [
+    {
+      "n": 0,
+      "rejecting_rows_and_slacks": [
+        [
+          [
+            2,
+            -1
+          ]
+        ],
+        [
+          [
+            2,
+            -1
+          ]
+        ],
+        [
+          [
+            2,
+            -1
+          ]
+        ],
+        [
+          [
+            1,
+            -1
+          ]
+        ],
+        [
+          [
+            1,
+            -1
+          ]
+        ],
+        [
+          [
+            1,
+            -1
+          ]
+        ]
+      ],
+      "t_at_one_based_rows": {
+        "155666": 0,
+        "163859": 1
+      }
+    },
+    {
+      "n": 1,
+      "rejecting_rows_and_slacks": [
+        [
+          [
+            3,
+            -1
+          ]
+        ],
+        [
+          [
+            3,
+            -1
+          ]
+        ],
+        [
+          [
+            3,
+            -1
+          ]
+        ],
+        [
+          [
+            3,
+            -1
+          ]
+        ],
+        [
+          [
+            3,
+            -1
+          ]
+        ],
+        [
+          [
+            3,
+            -1
+          ]
+        ]
+      ],
+      "t_at_one_based_rows": {
+        "155666": -1,
+        "163859": 2
+      }
+    }
+  ],
+  "points_admitted_upon_dropping_row_three_at_n_one": 6,
+  "scope": "the six undisplaced first marks only"
+}

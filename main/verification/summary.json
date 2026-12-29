@@ -1,0 +1,40 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checker_count": 29912,
+  "example": "QDemo.exact_example",
+  "export_sha256": "03bc69d995ff2bb0c6c3a0473adc758f4541191c5c81a8d9e2a95e0a6c800d7f",
+  "external_checkers": [
+    {
+      "exit_code": 0,
+      "name": "nanoda"
+    },
+    {
+      "exit_code": 0,
+      "name": "con-ron"
+    },
+    {
+      "exit_code": 0,
+      "name": "con-leche"
+    }
+  ],
+  "family": "Q21.theorem_one",
+  "final_log_warnings": 0,
+  "leanchecker_successes": 148,
+  "manuscript_pages": 16,
+  "manuscript_passes": 3,
+  "modules": 148,
+  "named_declarations_including_generated": 31529,
+  "pdf_sha256": "7b7eb70d0a48bc1fda55fbb1118c64047bf15807b7e605338f242934f56103d0",
+  "project_modules": 102,
+  "receipt_sha256": "ea38da118280027b67fe26040ccd2bfd00df9b11a083d48f92a6ad1fb8c0b0c8",
+  "scope": "The exported dependency closure of the 121 named declarations. The scripts for the numerical tables have separate checks.",
+  "statement": "Q21.journal",
+  "strict_compile_successes": 148,
+  "targets": 121,
+  "tex_sha256": "0dcf120ac091e312e6ac04e2a1e06d7bf77d288779196ffb7de04dd72973524a",
+  "upstream_modules": 46
+}

@@ -1,0 +1,105 @@
+{
+  "case0": {
+    "arithmetic_pairs": 256,
+    "instances": [
+      {
+        "amplifier": 1907525,
+        "dimension": 78,
+        "guards": 362,
+        "input_points": 188438,
+        "k": 8192,
+        "largest_entry": 9537681,
+        "n": 0,
+        "rows": 8192
+      }
+    ],
+    "ok": true
+  },
+  "case1": {
+    "arithmetic_pairs": 256,
+    "instances": [
+      {
+        "amplifier": 1907525,
+        "dimension": 78,
+        "guards": 362,
+        "input_points": 188438,
+        "k": 8192,
+        "largest_entry": 9537681,
+        "n": 1,
+        "rows": 8193
+      }
+    ],
+    "ok": true
+  },
+  "tests": {
+    "arithmetic_pairs": 256,
+    "instances": [
+      {
+        "amplifier": 1907525,
+        "dimension": 78,
+        "guards": 362,
+        "input_points": 188438,
+        "k": 8192,
+        "largest_entry": 9537681,
+        "n": 0,
+        "rows": 8192
+      },
+      {
+        "amplifier": 1907525,
+        "dimension": 78,
+        "guards": 362,
+        "input_points": 188438,
+        "k": 8192,
+        "largest_entry": 9537681,
+        "n": 1,
+        "rows": 8193
+      },
+      {
+        "amplifier": 1907525,
+        "dimension": 78,
+        "guards": 362,
+        "input_points": 188438,
+        "k": 8192,
+        "largest_entry": 9537681,
+        "n": 2,
+        "rows": 8193
+      }
+    ],
+    "ok": true
+  },
+  "verify": {
+    "changes_one_based": [
+      [
+        155666,
+        "t",
+        -1
+      ],
+      [
+        163859,
+        "t",
+        1
+      ]
+    ],
+    "instances": [
+      {
+        "dimension": 78,
+        "input_inequalities": 1543684096,
+        "layers": 19,
+        "n": 0,
+        "points": 188438,
+        "projection_rows": 362,
+        "rows": 8192
+      },
+      {
+        "dimension": 78,
+        "input_inequalities": 1543872534,
+        "layers": 19,
+        "n": 1,
+        "points": 188438,
+        "projection_rows": 362,
+        "rows": 8193
+      }
+    ],
+    "ok": true
+  }
+}

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint."
+title: "Undecidability of rational relaxation complexity in fixed dimension"
+type: software
+authors:
+  - family-names: Hong
+    given-names: Jae-Hwa
+    affiliation: "Independent Researcher, Republic of Korea"
+    orcid: "https://orcid.org/0009-0000-2426-2695"
+repository-code: "https://github.com/entarohong-collab/rational-relaxation-undecidability"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+version: "1"
+date-released: 2026-12-29
+keywords:
+  - relaxation complexity
+  - integer programming
+  - lattice-convex sets
+  - undecidability
+  - Lean 4
+  - formal verification

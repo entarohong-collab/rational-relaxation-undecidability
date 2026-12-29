@@ -1,0 +1,27 @@
+{
+  "dropped_axiom": "Keep nonempty bounded input and irredundancy, but replace the square by its base segment in the same plane.",
+  "fake_margin": "0",
+  "fake_world": "For the segment, the two opposing vertical bounds are both essential as inequalities but both cut the entire set, not a proper face.",
+  "fake_world_ruptured": true,
+  "status": "PASS",
+  "strategy_name": "intrinsic_maximal_face_bijection_for_the_same_polyhedron",
+  "target_axiom": "The allowed table affinely spans its ambient space and is contained in the same real polyhedron.",
+  "true_margin": "2",
+  "witness_details": {
+    "comparison": "The square has four edges. The segment has only two nonempty maximal proper faces, its endpoints.",
+    "segment": {
+      "nonredundant": 4,
+      "proper_traces": 2,
+      "rows": 4,
+      "rows_tight_everywhere": 2,
+      "strict_center": false
+    },
+    "square": {
+      "nonredundant": 4,
+      "proper_traces": 4,
+      "rows": 4,
+      "rows_tight_everywhere": 0,
+      "strict_center": true
+    }
+  }
+}

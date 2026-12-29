@@ -1,0 +1,520 @@
+{
+  "axiom_declarations": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "by_kind": {
+    "axiom": 3,
+    "ctors": 864,
+    "def": 7515,
+    "opaque": 17,
+    "quot": 4,
+    "recs": 753,
+    "thm": 21622,
+    "types": 751
+  },
+  "declared_names_including_generated": 31529,
+  "export_sha256": "03bc69d995ff2bb0c6c3a0473adc758f4541191c5c81a8d9e2a95e0a6c800d7f",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "non_constructor_non_recursor_count": 29912,
+  "target_count": 121,
+  "targets": {
+    "Hilbert10.REPred.dioph_nat": {
+      "proof_expression": 1530692,
+      "type_expression": 1530472
+    },
+    "Q21.Height.failure_re": {
+      "proof_expression": 3550526,
+      "type_expression": 3550395
+    },
+    "Q21.Height.radius_prim": {
+      "proof_expression": 3644741,
+      "type_expression": 3644647
+    },
+    "Q21.Height.window_iff": {
+      "proof_expression": 3536788,
+      "type_expression": 3536134
+    },
+    "Q21.Threshold.explicit_tests": {
+      "proof_expression": 3665708,
+      "type_expression": 3664764
+    },
+    "Q21.Threshold.grows": {
+      "proof_expression": 3655842,
+      "type_expression": 3655075
+    },
+    "Q21.Threshold.linear_fit": {
+      "proof_expression": 3658685,
+      "type_expression": 3658664
+    },
+    "Q21.Threshold.log_fit": {
+      "proof_expression": 3658564,
+      "type_expression": 3658474
+    },
+    "Q21.atMost_iff_integral": {
+      "proof_expression": 3644426,
+      "type_expression": 3644148
+    },
+    "Q21.binary_image": {
+      "proof_expression": 2637484,
+      "type_expression": 2636859
+    },
+    "Q21.circuit_family": {
+      "proof_expression": 3670407,
+      "type_expression": 3670093
+    },
+    "Q21.clear_rows": {
+      "proof_expression": 3644005,
+      "type_expression": 3643360
+    },
+    "Q21.cost_in_box": {
+      "proof_expression": 3535433,
+      "type_expression": 3534356
+    },
+    "Q21.endpoint": {
+      "proof_expression": 3554344,
+      "type_expression": 3552186
+    },
+    "Q21.finite_cost": {
+      "proof_expression": 3535818,
+      "type_expression": 3535440
+    },
+    "Q21.fixed_family": {
+      "proof_expression": 3652515,
+      "type_expression": 3651503
+    },
+    "Q21.full_span": {
+      "proof_expression": 2461244,
+      "type_expression": 2459124
+    },
+    "Q21.journal": {
+      "proof_expression": 2636825,
+      "type_expression": 2632690
+    },
+    "Q21.lattice": {
+      "proof_expression": 2247973,
+      "type_expression": 2246598
+    },
+    "Q21.list_primitive": {
+      "proof_expression": 2629031,
+      "type_expression": 2627440
+    },
+    "Q21.matrix_minima_iff": {
+      "proof_expression": 3678640,
+      "type_expression": 3678514
+    },
+    "Q21.motion_size": {
+      "proof_expression": 3677526,
+      "type_expression": 3676926
+    },
+    "Q21.no_cutoffs": {
+      "proof_expression": 3651460,
+      "type_expression": 3651388
+    },
+    "Q21.no_program": {
+      "proof_expression": 2629481,
+      "type_expression": 2629215
+    },
+    "Q21.pad": {
+      "proof_expression": 2225873,
+      "type_expression": 2225512
+    },
+    "Q21.question21": {
+      "proof_expression": 2632544,
+      "type_expression": 2632082
+    },
+    "Q21.rational_lines": {
+      "proof_expression": 2588571,
+      "type_expression": 2588294
+    },
+    "Q21.rational_signs": {
+      "proof_expression": 2584138,
+      "type_expression": 2584115
+    },
+    "Q21.relax": {
+      "proof_expression": 2596922,
+      "type_expression": 2596812
+    },
+    "Q21.same_minima": {
+      "proof_expression": 3552074,
+      "type_expression": 3551901
+    },
+    "Q21.same_real": {
+      "proof_expression": 2609173,
+      "type_expression": 2608914
+    },
+    "Q21.sharp_of_scheme": {
+      "proof_expression": 3669816,
+      "type_expression": 3669778
+    },
+    "Q21.sharp_of_scheme_at": {
+      "proof_expression": 3669556,
+      "type_expression": 3668980
+    },
+    "Q21.sharp_of_scheme_log": {
+      "proof_expression": 3670077,
+      "type_expression": 3670045
+    },
+    "Q21.sharp_values": {
+      "proof_expression": 3551884,
+      "type_expression": 3551617
+    },
+    "Q21.theorem_one": {
+      "proof_expression": 3684350,
+      "type_expression": 3678772
+    },
+    "Q21.threshold_matrix": {
+      "proof_expression": 2630483,
+      "type_expression": 2629521
+    },
+    "Q21.threshold_real_matrix": {
+      "proof_expression": 3678468,
+      "type_expression": 3677555
+    },
+    "Q21.tighten_slopes": {
+      "proof_expression": 3647410,
+      "type_expression": 3645994
+    },
+    "Q21.transfer": {
+      "proof_expression": 2588867,
+      "type_expression": 2588625
+    },
+    "Q21.two_points": {
+      "proof_expression": 3651290,
+      "type_expression": 3649518
+    },
+    "Q21.unbounded_height": {
+      "proof_expression": 3551224,
+      "type_expression": 3551069
+    },
+    "Q21.unbounded_height_length": {
+      "proof_expression": 3649283,
+      "type_expression": 3649154
+    },
+    "Q21.unbounded_slopes": {
+      "proof_expression": 3649127,
+      "type_expression": 3648464
+    },
+    "Q21.unbounded_slopes_length": {
+      "proof_expression": 3649434,
+      "type_expression": 3649312
+    },
+    "Q21.undecidable": {
+      "proof_expression": 2632076,
+      "type_expression": 2631037
+    },
+    "Q21.unique_cost": {
+      "proof_expression": 3535980,
+      "type_expression": 3535882
+    },
+    "Q21.universal": {
+      "proof_expression": 2615837,
+      "type_expression": 2615579
+    },
+    "Q21.universal_sharp": {
+      "proof_expression": 2615560,
+      "type_expression": 2614926
+    },
+    "QChart.Retype.up_valid": {
+      "proof_expression": 2602843,
+      "type_expression": 2602710
+    },
+    "QChart.build_dormant": {
+      "proof_expression": 1851608,
+      "type_expression": 1851016
+    },
+    "QChart.build_ordinary": {
+      "proof_expression": 1850924,
+      "type_expression": 1849717
+    },
+    "QChart.build_primary": {
+      "proof_expression": 1837389,
+      "type_expression": 1833572
+    },
+    "QChart.build_reserve": {
+      "proof_expression": 1872101,
+      "type_expression": 1871986
+    },
+    "QChart.decode": {
+      "proof_expression": 1813482,
+      "type_expression": 1813434
+    },
+    "QChart.decode_sampled": {
+      "proof_expression": 1813406,
+      "type_expression": 1810355
+    },
+    "QChart.spare": {
+      "proof_expression": 2598646,
+      "type_expression": 2597583
+    },
+    "QCube.allocate": {
+      "proof_expression": 1766203,
+      "type_expression": 1766041
+    },
+    "QCube.allocate_of_card": {
+      "proof_expression": 1763118,
+      "type_expression": 1763022
+    },
+    "QCube.allocate_prefix": {
+      "proof_expression": 3568444,
+      "type_expression": 3566579
+    },
+    "QCube.allocate_twelve": {
+      "proof_expression": 3568710,
+      "type_expression": 3568684
+    },
+    "QCube.crossing": {
+      "proof_expression": 1805738,
+      "type_expression": 1794972
+    },
+    "QCube.owners": {
+      "proof_expression": 1772847,
+      "type_expression": 1771648
+    },
+    "QDemo.data_sizes": {
+      "proof_expression": 3638658,
+      "type_expression": 3638337
+    },
+    "QDemo.enumerate_time": {
+      "proof_expression": 3637916,
+      "type_expression": 3637841
+    },
+    "QDemo.exact_example": {
+      "proof_expression": 3640435,
+      "type_expression": 3639670
+    },
+    "QDemo.good": {
+      "proof_expression": 3628228,
+      "type_expression": 3625734
+    },
+    "QDemo.opposite_time": {
+      "proof_expression": 3637803,
+      "type_expression": 3635974
+    },
+    "QDemo.ordered": {
+      "proof_expression": 3639614,
+      "type_expression": 3638742
+    },
+    "QDemo.primitive_time": {
+      "proof_expression": 3637977,
+      "type_expression": 3637955
+    },
+    "QDemo.solves": {
+      "proof_expression": 3632240,
+      "type_expression": 3628365
+    },
+    "QGrid.Indexing.axis_card": {
+      "proof_expression": 3573652,
+      "type_expression": 3571674
+    },
+    "QGrid.Indexing.entry_card": {
+      "proof_expression": 3621695,
+      "type_expression": 3620177
+    },
+    "QGrid.Indexing.even_card": {
+      "proof_expression": 3570841,
+      "type_expression": 3570561
+    },
+    "QGrid.Indexing.position_inj": {
+      "proof_expression": 3587153,
+      "type_expression": 3580627
+    },
+    "QGrid.Indexing.position_surj": {
+      "proof_expression": 3589009,
+      "type_expression": 3587161
+    },
+    "QGrid.Indexing.thick_card": {
+      "proof_expression": 3573805,
+      "type_expression": 3573668
+    },
+    "QGrid.Indexing.tick_card": {
+      "proof_expression": 3579409,
+      "type_expression": 3578379
+    },
+    "QGrid.X_iff": {
+      "proof_expression": 1891447,
+      "type_expression": 1890335
+    },
+    "QGrid.amplify": {
+      "proof_expression": 2158262,
+      "type_expression": 2156418
+    },
+    "QGrid.assign": {
+      "proof_expression": 2149691,
+      "type_expression": 2144774
+    },
+    "QGrid.binary": {
+      "proof_expression": 2474912,
+      "type_expression": 2473327
+    },
+    "QGrid.chart_to_phys": {
+      "proof_expression": 1888261,
+      "type_expression": 1887488
+    },
+    "QGrid.construct": {
+      "proof_expression": 2168793,
+      "type_expression": 2168553
+    },
+    "QGrid.cut_iff": {
+      "proof_expression": 2197808,
+      "type_expression": 2196085
+    },
+    "QGrid.decode_exact": {
+      "proof_expression": 2168498,
+      "type_expression": 2168121
+    },
+    "QGrid.dim_formula": {
+      "proof_expression": 2177101,
+      "type_expression": 2175358
+    },
+    "QGrid.enumerate_family": {
+      "proof_expression": 2217106,
+      "type_expression": 2216803
+    },
+    "QGrid.full": {
+      "proof_expression": 2061466,
+      "type_expression": 2059230
+    },
+    "QGrid.hull": {
+      "proof_expression": 2061561,
+      "type_expression": 2061515
+    },
+    "QGrid.hull_unconditional": {
+      "proof_expression": 2015348,
+      "type_expression": 2011019
+    },
+    "QGrid.labels": {
+      "proof_expression": 2473284,
+      "type_expression": 2471376
+    },
+    "QGrid.line_witness": {
+      "proof_expression": 2592153,
+      "type_expression": 2589075
+    },
+    "QGrid.listed_of_seen": {
+      "proof_expression": 2155890,
+      "type_expression": 2151934
+    },
+    "QGrid.minimum_rows": {
+      "proof_expression": 2594873,
+      "type_expression": 2593940
+    },
+    "QGrid.number_tasks": {
+      "proof_expression": 2177764,
+      "type_expression": 2177239
+    },
+    "QGrid.phys_to_chart": {
+      "proof_expression": 1886889,
+      "type_expression": 1886455
+    },
+    "QGrid.plus_one": {
+      "proof_expression": 2605723,
+      "type_expression": 2605182
+    },
+    "QGrid.progression": {
+      "proof_expression": 2187218,
+      "type_expression": 2185626
+    },
+    "QGrid.real_decode": {
+      "proof_expression": 2596656,
+      "type_expression": 2595564
+    },
+    "QGrid.real_lower": {
+      "proof_expression": 2595503,
+      "type_expression": 2594908
+    },
+    "QGrid.realize": {
+      "proof_expression": 2168078,
+      "type_expression": 2167487
+    },
+    "QGrid.realize_guarded": {
+      "proof_expression": 2166948,
+      "type_expression": 2161422
+    },
+    "QGrid.reduced_hull": {
+      "proof_expression": 2199441,
+      "type_expression": 2198378
+    },
+    "QGrid.reduced_spans": {
+      "proof_expression": 2200554,
+      "type_expression": 2199680
+    },
+    "QGrid.spare_plan": {
+      "proof_expression": 2605139,
+      "type_expression": 2603305
+    },
+    "QGrid.upper": {
+      "proof_expression": 2606124,
+      "type_expression": 2605830
+    },
+    "QGrid.walls": {
+      "proof_expression": 2142172,
+      "type_expression": 2141835
+    },
+    "QGrid.world_point": {
+      "proof_expression": 1888499,
+      "type_expression": 1888342
+    },
+    "QPacket.compile_moves": {
+      "proof_expression": 2222652,
+      "type_expression": 2222211
+    },
+    "QPacket.compile_scheme": {
+      "proof_expression": 1689401,
+      "type_expression": 1688715
+    },
+    "QPacket.duplicate": {
+      "proof_expression": 2225480,
+      "type_expression": 2225241
+    },
+    "QPacket.orient": {
+      "proof_expression": 2601691,
+      "type_expression": 2600347
+    },
+    "QPacket.represent_re": {
+      "proof_expression": 1690646,
+      "type_expression": 1689423
+    },
+    "QWall.bounded": {
+      "proof_expression": 2126281,
+      "type_expression": 2099430
+    },
+    "QWall.keep": {
+      "proof_expression": 2078684,
+      "type_expression": 2077938
+    },
+    "QWall.only": {
+      "proof_expression": 2097142,
+      "type_expression": 2096821
+    },
+    "QWall.tight": {
+      "proof_expression": 2041375,
+      "type_expression": 2041240
+    },
+    "SwitchLogic.complete_set_primrec": {
+      "proof_expression": 3551513,
+      "type_expression": 3551250
+    },
+    "SwitchLogic.hard_set": {
+      "proof_expression": 377825,
+      "type_expression": 377690
+    },
+    "SwitchLogic.scheme_of_dioph": {
+      "proof_expression": 1541188,
+      "type_expression": 1540389
+    }
+  }
+}

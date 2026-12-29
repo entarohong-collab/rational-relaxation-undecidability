@@ -1,0 +1,18 @@
+Undecidability of rational relaxation complexity in fixed dimension
+Copyright 2026 Jae-Hwa Hong
+
+The original material in this repository (paper, LaTeX source, Lean modules
+outside main/lean/Hilbert10, scripts, tables and verification records) is
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0). See LICENSE.
+
+The 46 files under main/lean/Hilbert10 are unmodified files from
+"Hilbert's tenth problem in Lean" by Cameron Freer,
+https://github.com/cameronfreer/hilbert10, revision
+53313aa90c6b75c43eb3b16b64ad32fce33042cf (three commits after tag v2.4.0).
+They are licensed under the Apache License, Version 2.0. See
+main/third_party/Hilbert10/LICENSE and
+main/third_party/Hilbert10/origin.json.
+
+The Lean sources build on Mathlib, which is licensed separately under
+the Apache License, Version 2.0. Mathlib is not included here.
