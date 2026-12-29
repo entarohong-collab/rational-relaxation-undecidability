@@ -2,7 +2,7 @@
 
 Jae-Hwa Hong · [ORCID 0009-0000-2426-2695](https://orcid.org/0009-0000-2426-2695) · Preprint v1, 29 December 2026
 
-[Read the paper (PDF)](Undecidability.pdf) · [Main theorem in Lean](main/lean/QJournal.lean) · [Facet form in Lean](facets/lean/FacetJournal.lean)
+[Read the paper (PDF)](Undecidability.pdf) · [Zenodo record](https://doi.org/10.5281/zenodo.25747669) · [Main theorem in Lean](main/lean/QJournal.lean) · [Facet form in Lean](facets/lean/FacetJournal.lean)
 
 For a finite full-dimensional lattice-convex set X, the rational relaxation complexity rc_Q(X) is the least number of rational linear inequalities whose integer solutions are exactly X. Question 21 of [Averkov, Hojny and Schymura, Mathematical Programming 197 (2023), p. 1189](https://doi.org/10.1007/s10107-021-01754-8) asks whether rc_Q is computable in each fixed dimension d ≥ 4.
 
@@ -44,8 +44,10 @@ The scripts compile every module with warnings treated as errors, replay it with
 
 ## Use of AI tools
 
-OpenAI Codex was used extensively in developing and testing proof arguments, drafting and revising the manuscript, constructing examples, writing scripts, and formalizing proofs in Lean, including the facet supplement. Anthropic Claude and Google Gemini assisted in separate technical reviews of earlier drafts and their formal statements. The author takes responsibility for the paper and its correspondence with the formal statements.
+OpenAI Codex was used extensively in developing and testing proof arguments, drafting and revising the manuscript, constructing examples, writing scripts, and formalizing proofs in Lean, including the facet supplement. Anthropic Claude and Google Gemini assisted in separate technical reviews of earlier drafts and their formal statements. Claude subsequently audited the facet supplement by rebuilding all the Lean modules from the deposited archives and deriving a separately written statement of the facet result. The author takes responsibility for the paper and its correspondence with the formal statements.
 
 ## Citation and licenses
+
+Jae-Hwa Hong (2026). *Undecidability of rational relaxation complexity in fixed dimension*. Zenodo, preprint v1. [doi:10.5281/zenodo.25747669](https://doi.org/10.5281/zenodo.25747669).
 
 Citation metadata is in [CITATION.cff](CITATION.cff). The original material is available under [CC BY 4.0](LICENSE). The files in `main/lean/Hilbert10` are unmodified files from Cameron Freer's [Hilbert's tenth problem in Lean](https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf) and remain under the [Apache License 2.0](main/third_party/Hilbert10/LICENSE). See [NOTICE](NOTICE).

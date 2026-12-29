@@ -13,6 +13,7 @@ license:
   - Apache-2.0
 version: "1"
 date-released: 2026-12-29
+doi: 10.5281/zenodo.25747669
 keywords:
   - relaxation complexity
   - integer programming
@@ -20,3 +21,14 @@ keywords:
   - undecidability
   - Lean 4
   - formal verification
+preferred-citation:
+  type: article
+  title: "Undecidability of rational relaxation complexity in fixed dimension"
+  authors:
+    - family-names: Hong
+      given-names: Jae-Hwa
+      orcid: "https://orcid.org/0009-0000-2426-2695"
+  journal: Zenodo
+  year: 2026
+  doi: 10.5281/zenodo.25747669
+  url: "https://doi.org/10.5281/zenodo.25747669"
